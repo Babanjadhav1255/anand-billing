@@ -1,0 +1,2405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anand Book Agency – Billing</title>
+<style>
+:root{--ink:#182033;--muted:#647089;--line:#e3e7ef;--bg:#f4f6fa;--brand:#1f3f73;--brand2:#2f63b0;--soft:#eaf0fa;--good:#147a44;--bad:#b42318;--amber:#b76e00}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 "Segoe UI",system-ui,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+.side{position:fixed;inset:0 auto 0 0;width:224px;background:var(--brand);color:#fff;overflow-y:auto;padding:16px 10px}
+.side h1{font:700 17px/1.3 Georgia,"Times New Roman",serif;margin:0 8px 12px;letter-spacing:.02em}
+.side h4{font-size:11px;text-transform:uppercase;letter-spacing:.1em;opacity:.6;margin:16px 10px 4px}
+.side button{display:flex;align-items:center;gap:9px;width:100%;background:transparent;color:#fff;border:0;padding:7px 10px;border-radius:8px;cursor:pointer;font:inherit;text-align:left}
+.side button:hover{background:rgba(255,255,255,.12)}
+.side button.on{background:#fff;color:var(--brand);font-weight:600}
+.side button .st{width:20px;height:20px;flex:none;border-radius:50%;background:rgba(255,255,255,.18);font-size:11px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.side button.on .st{background:var(--brand);color:#fff}
+.side button.draft{background:#ffd66b;color:#3d2c00;margin-bottom:6px}
+main{margin-left:224px;max-width:1180px;padding:22px 26px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px;box-shadow:0 1px 3px rgba(20,30,60,.05)}
+h2{font-size:21px;margin:0 0 14px}
+h3{font-size:16px;margin:0 0 10px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;background:#f8f9fc}
+tbody tr:hover td{background:#f8fafd}
+.n{text-align:right;font-variant-numeric:tabular-nums}
+input,select,textarea{font:inherit;padding:8px 10px;border:1px solid #cbd2de;border-radius:8px;background:#fff;width:100%;color:var(--ink)}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--brand2);outline-offset:1px;border-color:transparent}
+textarea{min-height:74px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:12px;font-weight:500}
+label>input,label>select,label>textarea{margin-top:4px;font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 16px}
+.btn{background:var(--brand2);color:#fff;border:1px solid transparent;border-radius:8px;padding:9px 16px;cursor:pointer;font:inherit;font-weight:600;white-space:nowrap}
+.btn:hover{filter:brightness(.95)}
+.btn.sec{background:#fff;color:var(--ink);border-color:#cbd2de;font-weight:500}
+.btn.bad{background:var(--bad)}
+.btn.sm{padding:5px 10px;font-size:13px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.spacer{flex:1}
+.quick{margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:18px}
+.stat{background:#fff;border:1px solid var(--line);border-top:4px solid var(--brand2);border-radius:12px;padding:14px 16px}
+.stat.r{border-top-color:var(--bad)}.stat.g{border-top-color:var(--good)}.stat.a{border-top-color:var(--amber)}
+.stat b{display:block;font-size:23px;margin-top:2px;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:13px}
+.muted{color:var(--muted)}
+.due{color:var(--bad);font-weight:600}
+.ok{color:var(--good);font-weight:600}
+.lines td{padding:5px 4px}
+.lines input{padding:6px 8px}
+.lines input.n{min-width:54px}
+.lines input{min-width:44px}
+.lines th{padding-left:5px;padding-right:5px;letter-spacing:0}
+.lines input[data-k="publisher"]{min-width:80px}
+.lines input[data-k="cls"]{min-width:44px}
+.lines input[type=number]{appearance:textfield;-moz-appearance:textfield;padding-left:5px;padding-right:6px}
+.lines input::-webkit-inner-spin-button{-webkit-appearance:none}
+.lines input[data-k="rate"]{min-width:66px}
+.lines input[data-k="title"]{min-width:150px}
+main .lines td:nth-child(2){width:28%}
+.totals{margin-left:auto;max-width:340px;margin-top:12px;background:var(--soft);border-radius:10px}
+.totals td{border:0;padding:4px 14px;background:transparent!important}
+.totals tr.big td{font-size:19px;font-weight:700;border-top:1px solid #c7d2e8}
+.actions{position:sticky;bottom:0;background:#fff;padding:12px 0 4px;border-top:1px solid var(--line)}
+.warn{background:#fff6e0;border:1px solid #f0d58a;padding:11px 14px;border-radius:10px;margin-bottom:18px}
+.help ol{margin:6px 0 0;padding-left:20px}
+#toast{position:fixed;right:20px;bottom:20px;background:#142a1f;color:#fff;padding:11px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+#toast.show{opacity:1}
+@media (max-width:820px){
+  .side{position:static;width:auto;display:flex;gap:4px;overflow-x:auto;padding:8px;align-items:center}
+  .side h1,.side h4{display:none}
+  .side #nav{display:flex;gap:4px}
+  .side button{white-space:nowrap;width:auto}
+  .side button.draft{margin:0}
+  main{margin:0;padding:12px}
+  .card{padding:14px}
+}
+#print{display:none}
+@media print{
+  body{background:#fff}
+  .side,main,#toast{display:none!important}
+  #print{display:block}
+}
+@page{size:A4;margin:12mm}
+.lh{display:flex;align-items:center;gap:14px;border-bottom:3px solid #1f3f73;padding-bottom:10px}
+.lh img,.lh .mono{width:64px;height:64px;flex:none;object-fit:contain}
+.lh .mono{border-radius:50%;background:#1f3f73;color:#fff;display:flex;align-items:center;justify-content:center;font:700 22px Georgia,serif}
+.lh .mid{flex:1;text-align:center;padding-right:78px}
+.lh .shop{font:700 26px Georgia,"Times New Roman",serif;color:#1f3f73;letter-spacing:.03em}
+.doctitle{text-align:center;font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.14em;background:#e8eef7;padding:5px;margin:8px 0 10px;border-bottom:1px solid #1f3f73}
+.inv .meta>div{border:1px solid #999;padding:7px 9px;flex:1}
+.inv tr{break-inside:avoid}
+.inv{font-size:12.5px;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.inv .ih{display:flex;justify-content:space-between;gap:20px;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:10px}
+.inv .shop{font-size:22px;font-weight:700}
+.inv .doc{font-size:17px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
+.inv .meta{display:flex;justify-content:space-between;gap:20px;margin-bottom:10px}
+.inv table th,.inv table td{border:1px solid #000;padding:4px 6px;color:#000;font-size:12px}
+.inv table th{background:#eee}
+.inv table.tot{width:300px;margin:8px 0 0 auto}
+.inv table.tot td{border:0;padding:2px 6px}
+.inv table.tot tr.big td{font-weight:700;font-size:14px;border-top:1px solid #000}
+.inv .words{margin-top:8px}
+.inv .foot{display:flex;justify-content:space-between;gap:20px;margin-top:36px;align-items:flex-end}
+.inv .terms{white-space:pre-line;font-size:11px;margin-top:8px}
+</style>
+</head>
+<body>
+<aside class="side"><h1 id="shopname"></h1><div id="nav"></div></aside>
+<main id="main"></main>
+<div id="toast" role="status"></div>
+<div id="print"></div>
+
+<script>
+(function(){
+"use strict";
+const KEY = 'anandBilling.v1';
+
+/* ---------- small helpers ---------- */
+const $ = s => document.querySelector(s);
+const num = v => { const n = parseFloat(v); return isFinite(n) ? n : 0; };
+const money = n => num(n).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nl2br = s => esc(s).replace(/\n/g,'<br>');
+function today(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+const fmtDate = s => s ? s.split('-').reverse().join('-') : '';
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+const clone = o => JSON.parse(JSON.stringify(o));
+
+function inWords(n){
+  n = Math.round(Math.abs(n));
+  if (n === 0) return 'Zero';
+  const a=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
+  const b=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+  const two = x => x<20 ? a[x] : b[Math.floor(x/10)] + (x%10 ? ' '+a[x%10] : '');
+  const three = x => (x>=100 ? a[Math.floor(x/100)]+' Hundred'+(x%100?' ':'') : '') + (x%100 ? two(x%100) : '');
+  const cr=Math.floor(n/1e7); n%=1e7; const lk=Math.floor(n/1e5); n%=1e5; const th=Math.floor(n/1000); n%=1000;
+  let s='';
+  if (cr) s += (cr>999 ? inWords(cr) : three(cr)) + ' Crore ';
+  if (lk) s += two(lk) + ' Lakh ';
+  if (th) s += two(th) + ' Thousand ';
+  if (n)  s += three(n);
+  return s.trim();
+}
+
+function words(n){
+  const paise = Math.round(Math.abs(num(n))*100);
+  const r = Math.floor(paise/100), p = paise%100;
+  return 'Rupees ' + inWords(r) + (p ? ' and ' + inWords(p) + ' Paise' : '') + ' Only';
+}
+let toastTimer;
+function toast(msg){
+  const t=$('#toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),2500);
+}
+const sameName = (list,name,skip) => list.some(x=>x.id!==skip && x.name.trim().toLowerCase()===name.toLowerCase());
+
+/* ---------- data ---------- */
+function blank(){
+  return {
+    settings:{autoBackup:true, shop:'Your Shop Name',
+      address:'',
+      phone:'',email:'',gstin:'',upi:'',logo:'',
+      bank:'',
+      terms:'Unsold books will be taken back only as agreed.\nSubject to local jurisdiction.',
+      billPrefix:'AB-',retPrefix:'CN-',rcptPrefix:'RC-'},
+    books:[], schools:[], bills:[], payments:[], returns:[], publishers:[], docs:[], paid:[], pubret:[],
+    seq:{bill:1,ret:1,rcpt:1,quote:1,so:1,po:1,grn:1,pb:1,dc:1,paid:1,dn:1}, lastBackup:null
+  };
+}
+function load(){
+  try{
+    const d = JSON.parse(localStorage.getItem(KEY));
+    if (d){ const b=blank(); d.settings=Object.assign(b.settings,d.settings||{}); d.seq=Object.assign(b.seq,d.seq||{}); return Object.assign(b,d); }
+  }catch(e){}
+  return blank();
+}
+let db = load();
+function store(){
+  try{ localStorage.setItem(KEY, JSON.stringify(db)); }
+  catch(e){ alert('Could not save! Storage may be full. Please take a backup from Settings now.'); }
+}
+function save(){
+  db.changedAt = new Date().toISOString();
+  store();
+  setTimeout(autoBackup, 300);   // after the screen has updated
+}
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+
+const school = id => db.schools.find(s=>s.id===id) || {name:'(deleted school)'};
+const natural = (a,b) => String(a||'').localeCompare(String(b||''), undefined, {numeric:true, sensitivity:'base'});
+const sortedBooks = () => [...db.books].sort((a,b)=>natural(a.publisher,b.publisher) || natural(a.title,b.title) || natural(a.cls,b.cls));
+const bookLabel = b => b.title + (b.publisher ? ' | '+b.publisher : '') + (b.cls ? ' | Class '+b.cls : '');
+
+function lineCalc(l){
+  const gross = num(l.qty)*num(l.rate);
+  const net = gross*(1-num(l.disc)/100);
+  const tax = net*num(l.gst)/100;
+  return {gross, net, tax, total:net+tax};
+}
+function billCalc(b){
+  let gross=0, net=0, tax=0, qty=0;
+  b.lines.forEach(l=>{ const c=lineCalc(l); gross+=c.gross; net+=c.net; tax+=c.tax; qty+=num(l.qty); });
+  const exact = net+tax, total = Math.round(exact);
+  return {gross, disc:gross-net, net, tax, round:total-exact, total, qty};
+}
+function ledger(sid){
+  const s = db.schools.find(x=>x.id===sid), e=[];
+  const op = s ? num(s.opening) : 0;
+  if (op) e.push({date:'', text:'Opening balance', dr:op>0?op:0, cr:op<0?-op:0});
+  db.bills.filter(b=>b.schoolId===sid).forEach(b=>e.push({date:b.date, text:'Bill '+b.no, dr:billCalc(b).total, cr:0}));
+  db.returns.filter(r=>r.schoolId===sid).forEach(r=>e.push({date:r.date, text:'Books returned '+r.no+' (bill '+r.billNo+')', dr:0, cr:num(r.total)}));
+  db.payments.filter(p=>p.schoolId===sid).forEach(p=>e.push({date:p.date, text:'Payment received – '+p.mode+(p.ref?' '+p.ref:''), dr:0, cr:num(p.amount)}));
+  e.sort((x,y)=>(x.date||'').localeCompare(y.date||''));
+  let bal=0; e.forEach(x=>{ bal+=x.dr-x.cr; x.bal=bal; });
+  return e;
+}
+const balance = sid => { const l=ledger(sid); return l.length ? l[l.length-1].bal : 0; };
+const schoolOptions = (sel, ph='— choose school —') =>
+  `<option value="">${ph}</option>` + [...db.schools].sort((a,b)=>a.name.localeCompare(b.name))
+    .map(s=>`<option value="${s.id}" ${s.id===sel?'selected':''}>${esc(s.name)}</option>`).join('');
+
+/* ---------- state ---------- */
+let view = 'dash';
+let draft = null;            // bill being made/edited
+let ret = null;              // return being made
+let editSchool = null, editBook = null;
+const q = {bills:'', books:''};
+
+/* the 7 documents, in the order of the work */
+const TYPES = {
+  quote:{n:1, name:'Quotation',          title:'Quotation',           side:'school', pre:'QT-',  price:true,  next:['so','inv']},
+  so:   {n:2, name:'Sales Order',        title:'Sales Order',         side:'school', pre:'SO-',  price:true,  next:['po','dc','inv']},
+  po:   {n:3, name:'Purchase Order',     title:'Purchase Order',      side:'pub',    pre:'PO-',  price:true,  next:['grn']},
+  grn:  {n:4, name:'Goods Received',     title:'Goods Received Note', side:'pub',    pre:'GRN-', price:false, next:['pb']},
+  pb:   {n:5, name:'Purchase Bill',      title:'Purchase Voucher',    side:'pub',    pre:'PB-',  price:true,  next:[]},
+  dc:   {n:6, name:'Delivery Challan',   title:'Delivery Challan',    side:'school', pre:'DC-',  price:false, next:['inv']},
+  inv:  {n:7, name:'Invoice',            title:'Tax Invoice',         side:'school', pre:'AB-',  price:true,  next:[]}
+};
+const publisher = id => db.publishers.find(p=>p.id===id) || {name:'(deleted publisher)'};
+const party = (type,id) => TYPES[type].side==='pub' ? publisher(id) : school(id);
+const docsOf = type => type==='inv' ? db.bills : db.docs.filter(d=>d.type===type);
+const findDoc = id => db.bills.find(b=>b.id===id) || db.docs.find(d=>d.id===id);
+const typeOf = d => d.type || 'inv';
+const partyId = d => typeOf(d)==='inv' ? d.schoolId : d.partyId;
+const childrenOf = id => [...db.docs, ...db.bills].filter(d=>d.fromId===id);
+
+function go(v){
+  view = v;
+
+  if (v==='returns' && !ret) ret = {schoolId:'',billId:'',date:today(),qty:{},note:''};
+  render(); window.scrollTo(0,0);
+}
+function render(){
+  $('#shopname').textContent = db.settings.shop || 'Billing';
+  document.title = (db.settings.shop||'Billing') + ' – Billing';
+  const cur = view==='list' ? listType : view==='newbill' && draft ? draft.type : '';
+  const b = (v,label,on) => `<button class="${on?'on':''}" onclick="App.go('${v}')">${label}</button>`;
+  $('#nav').innerHTML =
+    '<button onclick="Tour.start()">❓ App tour</button>' +
+    (draft && draft.dirty && view!=='newbill' ? `<button class="draft" onclick="App.go('newbill')">✎ Unsaved ${TYPES[draft.type].name}</button>` : '')
+    + b('dash','Home',view==='dash')
+    + '<h4>Documents</h4>' + Object.entries(TYPES).map(([k,t])=>`<button class="${k===cur?'on':''}" onclick="App.list('${k}')"><span class="st">${t.n}</span>${t.name}</button>`).join('')
+    + '<h4>Money &amp; stock</h4>' + [['payments','Payments'],['returns','Returns'],['stock','Stock'],['export','Excel export']].map(([v,l])=>b(v,l,view===v)).join('')
+    + '<h4>Lists</h4>' + [['schools','Schools'],['publishers','Publishers'],['books','Books'],['settings','Settings']].map(([v,l])=>b(v,l,view===v)).join('');
+  $('#main').innerHTML = VIEWS[view]();
+}
+
+/* ---------- HOME ---------- */
+function vDash(){
+  const m = today().slice(0,7);
+  const sales = db.bills.filter(b=>b.date.startsWith(m)).reduce((a,b)=>a+billCalc(b).total,0) - db.returns.filter(r=>r.date.startsWith(m)).reduce((a,r)=>a+num(r.total),0);
+  const coll = db.payments.filter(p=>p.date.startsWith(m)).reduce((a,p)=>a+num(p.amount),0);
+  const dues = db.schools.map(s=>({s,bal:balance(s.id)})).filter(x=>x.bal>0.5).sort((a,b)=>b.bal-a.bal);
+  const totalDue = dues.reduce((a,x)=>a+x.bal,0);
+  const days = db.lastBackup ? (Date.now()-new Date(db.lastBackup).getTime())/864e5 : Infinity;
+  const hasData = db.bills.length || db.schools.length || db.books.length;
+  let h = '';
+  if (hasData && days>7) h += `<div class="warn row"><span>⚠️ ${db.lastBackup?'Last backup was '+Math.floor(days)+' days ago.':'No backup taken yet.'} If this computer or browser is reset, all bills will be lost.</span><span class="spacer"></span><button class="btn sm" onclick="App.backup()">Take backup now</button></div>`;
+  if (!db.schools.length || !db.books.length) h += `<div class="card help"><h3>Getting started</h3><ol>
+    <li>Open <b>Settings</b> and fill your shop address, phone and GST number (if any).</li>
+    <li>Open <b>Books</b> and add your books (or paste the list from Excel).</li>
+    <li>Open <b>Schools</b> and add the schools you supply, with their usual discount.</li>
+    <li>Add your <b>Publishers</b>.</li>
+    <li>Use the 7 documents in the left menu, top to bottom. Open any saved document to make the next one from it.</li></ol></div>`;
+  const owe = db.publishers.reduce((a,p)=>a+Math.max(0,pubBalance(p.id)),0);
+  h = folderBanner() + h;
+  h = `<h2>Home</h2><div class="row quick">
+    <button class="btn" onclick="App.newBill('inv')">+ Invoice</button>
+    <button class="btn sec" onclick="App.newBill('quote')">+ Quotation</button>
+    <button class="btn sec" onclick="App.newBill('so')">+ Sales Order</button>
+    <button class="btn sec" onclick="App.go('payments')">+ Payment</button></div>` + h;
+  h += `<div class="stats">
+    <div class="stat r"><span>Schools have to pay you</span><b class="${totalDue>0?'due':''}">₹ ${money(totalDue)}</b></div>
+    <div class="stat a"><span>You have to pay publishers</span><b>₹ ${money(owe)}</b></div>
+    <div class="stat"><span>Sales this month (after returns)</span><b>₹ ${money(sales)}</b></div>
+    <div class="stat g"><span>Received this month</span><b class="ok">₹ ${money(coll)}</b></div></div>`;
+  const waiting = db.docs.filter(d=>TYPES[d.type].next.length && !childrenOf(d.id).length).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,12);
+  if (waiting.length) h += `<div class="card"><h3>Waiting for the next step</h3><div class="scroll"><table><thead><tr><th>Document</th><th>Date</th><th>Name</th><th></th></tr></thead><tbody>${waiting.map(d=>`<tr><td>${TYPES[d.type].name} ${esc(d.no)}</td><td>${fmtDate(d.date)}</td><td>${esc(party(d.type,d.partyId).name)}</td><td class="n">${TYPES[d.type].next.map(n=>`<button class="btn sec sm" onclick="App.makeFrom('${d.id}','${n}')">→ ${TYPES[n].name}</button>`).join(' ')}</td></tr>`).join('')}</tbody></table></div></div>`;
+  h += `<div class="card"><h3>Schools with pending payment</h3>${dues.length?`<div class="scroll"><table><tr><th>School</th><th>Phone</th><th class="n">Pending ₹</th><th></th></tr>${dues.map(x=>`<tr><td>${esc(x.s.name)}</td><td>${esc(x.s.phone)}</td><td class="n due">${money(x.bal)}</td><td class="n"><button class="btn sec sm" onclick="App.printStatement('${x.s.id}')">Print statement</button></td></tr>`).join('')}</table></div>`:'<p class="muted">Nothing pending. 🎉</p>'}</div>`;
+  const recent = [...db.bills].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,8);
+  if (recent.length) h += `<div class="card"><h3>Recent bills</h3><div class="scroll"><table><tr><th>Bill no</th><th>Date</th><th>School</th><th class="n">Amount ₹</th><th></th></tr>${recent.map(b=>`<tr><td>${esc(b.no)}</td><td>${fmtDate(b.date)}</td><td>${esc(school(b.schoolId).name)}</td><td class="n">${money(billCalc(b).total)}</td><td class="n"><button class="btn sec sm" onclick="App.printBill('${b.id}')">Print</button></td></tr>`).join('')}</table></div></div>`;
+  return h;
+}
+
+/* ---------- DOCUMENT EDITOR (all 7) ---------- */
+let listType = 'inv';
+const seqKey = t => t==='inv' ? 'bill' : t;
+const nextNo = t => (t==='inv' ? db.settings.billPrefix : TYPES[t].pre) + db.seq[seqKey(t)];
+function freshDraft(type='inv'){
+  return {id:null, type, no:nextNo(type), date:today(), party:'', lines:[blankLine(type,'')], note:'', ref:'', fromId:''};
+}
+function discFor(type,pid){ return pid ? num(party(type,pid).disc) : 0; }
+function blankLine(type,pid){ return {title:'',publisher:'',cls:'',hsn:'',qty:1,rate:'',disc:discFor(type,pid),gst:0}; }
+/* keep only the chosen publisher's books when a school order becomes a purchase order */
+function linesForPublisher(lines,pid){
+  const name = (publisher(pid).name||'').toLowerCase();
+  const m = lines.filter(l=>{ const p=(l.publisher||'').toLowerCase(); return p && (name.includes(p)||p.includes(name)); });
+  return m.length ? m : lines;
+}
+function canLeaveDraft(){
+  if (!(draft && draft.dirty)) return true;
+  if (confirm('You have an unsaved '+TYPES[draft.type].name+'. Throw it away?')) return true;
+  go('newbill'); return false;
+}
+function makeFrom(id,type){
+  const src = findDoc(id); if(!src || !canLeaveDraft()) return;
+  if (childrenOf(id).some(c=>typeOf(c)===type) && type!=='po' && !confirm('A '+TYPES[type].name+' was already made from '+src.no+'. Make another one?')) return;
+  const same = TYPES[type].side===TYPES[typeOf(src)].side;
+  draft = freshDraft(type); draft.fromId = id; draft.party = same ? partyId(src) : ''; draft.note = src.note||'';
+  draft.lines = clone(src.lines);
+  if (!same) draft.lines.forEach(l=>l.disc=0);
+  go('newbill');
+}
+function rowHtml(l,i){
+  const price = TYPES[draft.type].price;
+  const inp = (k,cls='',type='text') => `<input class="${cls}" type="${type}" data-k="${k}" value="${esc(l[k])}" oninput="App.l(${i},'${k}',this.value)">`;
+  return `<tr><td class="muted">${i+1}</td>
+    <td><input list="booklist" data-k="title" value="${esc(l.title)}" placeholder="Type book name…" oninput="App.l(${i},'title',this.value)" onchange="App.pickBook(${i},this.value)"></td>
+    <td>${inp('publisher')}</td><td style="width:58px">${inp('cls')}</td>
+    <td>${inp('qty','n','number')}</td>
+    ${price?`<td>${inp('rate','n','number')}</td><td><input class="n" type="number" data-k="disc" value="${esc(l.disc)}" title="Discount % for this book only. Press Tab after typing: you can then copy it to the books below." oninput="App.l(${i},'disc',this.value)" onchange="App.discBelow(${i})"></td><td>${inp('gst','n','number')}</td><td class="n" id="amt${i}">${money(lineCalc(l).total)}</td>`:''}
+    <td><button class="btn sec sm" title="Remove" onclick="App.delLine(${i})">✕</button></td></tr>`;
+}
+function totalsHtml(c){
+  if (!TYPES[draft.type].price) return `<table class="totals"><tr class="big"><td>Total books</td><td class="n">${c.qty}</td></tr></table>`;
+  return `<table class="totals">
+    <tr><td>Total books</td><td class="n">${c.qty}</td></tr>
+    <tr><td>Value at rate</td><td class="n">₹ ${money(c.gross)}</td></tr>
+    <tr><td>Less discount</td><td class="n">− ₹ ${money(c.disc)}</td></tr>
+    ${c.tax?`<tr><td>GST</td><td class="n">₹ ${money(c.tax)}</td></tr>`:''}
+    <tr><td>Round off</td><td class="n">${money(c.round)}</td></tr>
+    <tr class="big"><td>Total</td><td class="n">₹ ${money(c.total)}</td></tr></table>`;
+}
+function vBill(){
+  const d = draft, T = TYPES[d.type], pub = T.side==='pub', src = d.fromId && findDoc(d.fromId);
+  const classes = [...new Set(db.books.map(b=>b.cls).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+  const options = pub ? `<option value="">— choose publisher —</option>` + [...db.publishers].sort((a,b)=>a.name.localeCompare(b.name)).map(p=>`<option value="${p.id}" ${p.id===d.party?'selected':''}>${esc(p.name)}</option>`).join('') : schoolOptions(d.party);
+  return `<div class="card"><h2>${d.id?'Edit':'New'} ${T.name} ${d.id?esc(d.no):''}</h2>
+    ${src?`<p class="muted" style="margin-top:-6px">Made from ${TYPES[typeOf(src)].name} ${esc(src.no)}. Check the quantities before saving.</p>`:''}
+    <div class="grid">
+      <label>${pub?'Publisher':'School'}<select onchange="App.setParty(this.value)">${options}</select></label>
+      <label>${T.name} no<input value="${esc(d.no)}" oninput="App.d('no',this.value)"></label>
+      <label>Date<input type="date" value="${d.date}" oninput="App.d('date',this.value)"></label>
+      ${d.type==='pb'?`<label>Publisher's bill no<input value="${esc(d.ref)}" oninput="App.d('ref',this.value)"></label>`:''}
+      ${d.type==='dc'?`<label>Vehicle / transport<input value="${esc(d.ref)}" oninput="App.d('ref',this.value)"></label>`:''}
+    </div>
+    <div class="row" style="margin-bottom:12px"><button class="btn sec sm" onclick="App.quickParty()">+ New ${pub?'publisher':'school'}</button>
+      ${classes.length?`<span class="spacer"></span><span class="muted">Add all books of class</span>
+      <select id="cls_pick" style="width:auto">${classes.map(c=>`<option>${esc(c)}</option>`).join('')}</select>
+      <span class="muted">qty each</span><input id="cls_qty" type="number" value="1" style="width:80px">
+      <button class="btn sec sm" onclick="App.addClass()">Add</button>`:''}
+    </div>
+    <div class="scroll"><table class="lines"><thead><tr><th>#</th><th>Book</th><th>Publisher</th><th>Class</th><th class="n">Qty</th>${T.price?'<th class="n">Rate ₹</th><th class="n">Disc %</th><th class="n">GST %</th><th class="n">Amount ₹</th>':''}<th></th></tr></thead>
+    <tbody id="lines">${d.lines.map(rowHtml).join('')}</tbody></table></div>
+    <datalist id="booklist">${sortedBooks().map(b=>`<option value="${esc(bookLabel(b))}"></option>`).join('')}</datalist>
+    <div class="row" style="margin-top:8px"><button class="btn sec" onclick="App.addLine()">+ Add line</button></div>
+    <div id="totals">${totalsHtml(billCalc(d))}</div>
+    <label>Note (optional)<input value="${esc(d.note)}" oninput="App.d('note',this.value)" placeholder="e.g. Session 2027-28 books"></label>
+    <div class="row actions"><button class="btn" onclick="App.saveBill(true)">Save &amp; print</button><button class="btn sec" onclick="App.saveBill(false)">Save</button><span class="spacer"></span><button class="btn sec" onclick="App.cancelBill()">Cancel</button></div>
+  </div>`;
+}
+function renderLines(focusRow, focusKey){
+  $('#lines').innerHTML = draft.lines.map(rowHtml).join('');
+  refreshTotals();
+  if (focusRow!=null){ const el=document.querySelector(`#lines tr:nth-child(${focusRow+1}) input[data-k="${focusKey}"]`); if(el){ el.focus(); el.select && el.select(); } }
+}
+function refreshTotals(){
+  draft.lines.forEach((l,i)=>{ const el=$('#amt'+i); if(el) el.textContent=money(lineCalc(l).total); });
+  $('#totals').innerHTML = totalsHtml(billCalc(draft));
+}
+function saveBill(print){
+  const d = draft, T = TYPES[d.type], inv = d.type==='inv';
+  if (!d.party) return alert('Please choose a '+(T.side==='pub'?'publisher':'school')+'.');
+  if (!String(d.no).trim()) return alert('Number is empty.');
+  const lines = d.lines.filter(l=>String(l.title).trim() && num(l.qty)>0)
+    .map(l=>({title:String(l.title).trim(),publisher:String(l.publisher||'').trim(),cls:String(l.cls||'').trim(),hsn:l.hsn||'',qty:num(l.qty),rate:num(l.rate),disc:num(l.disc),gst:num(l.gst)}));
+  if (!lines.length) return alert('Add at least one book with a quantity.');
+  const bad = lines.find(l=>l.rate<0 || l.gst<0 || l.disc<0 || l.disc>100);
+  if (bad) return alert('"'+bad.title+'": discount must be between 0 and 100, and rate / GST cannot be minus.');
+  if (TYPES[d.type].price && lines.some(l=>!l.rate) && !confirm('Some books have no rate (₹0). Save anyway?')) return;
+  const no = String(d.no).trim();
+  if (docsOf(d.type).some(b=>b.no===no && b.id!==d.id) && !confirm(T.name+' number '+no+' already exists. Save anyway?')) return;
+  const rec = {id:d.id||uid(), no, date:d.date||today(), lines, note:d.note||'', ref:d.ref||'', fromId:d.fromId||''};
+  if (inv) rec.schoolId = d.party; else { rec.type = d.type; rec.partyId = d.party; }
+  const store = inv ? db.bills : db.docs;
+  if (d.id) store[store.findIndex(b=>b.id===d.id)] = rec;
+  else { store.push(rec); db.seq[seqKey(d.type)]++; }
+  lines.forEach(l=>{
+    if (!db.books.some(b=>bookKey(b)===bookKey(l)))
+      db.books.push({id:uid(),title:l.title,publisher:l.publisher,cls:l.cls,mrp:l.rate,gst:l.gst,hsn:l.hsn||'4901'});
+  });
+  save(); draft = null;
+  listType = rec.type || 'inv'; go('list'); toast(T.name+' '+no+' saved');
+  if (print) printBill(rec.id);
+}
+
+/* ---------- DOCUMENT LISTS ---------- */
+function billRows(){
+  const s = q.bills.toLowerCase(), t = listType, T = TYPES[t];
+  const list = [...docsOf(t)].sort((a,b)=>b.date.localeCompare(a.date) || b.no.localeCompare(a.no,undefined,{numeric:true}))
+    .filter(b=>!s || b.no.toLowerCase().includes(s) || party(t,partyId(b)).name.toLowerCase().includes(s));
+  if (!list.length) return `<tr><td colspan="7" class="muted">Nothing here yet.</td></tr>`;
+  return list.map(b=>{ const c=billCalc(b), kids=childrenOf(b.id);
+    return `<tr><td>${esc(b.no)}</td><td>${fmtDate(b.date)}</td><td>${esc(party(t,partyId(b)).name)}</td><td class="n">${c.qty}</td><td class="n">${T.price?money(c.total):'–'}</td>
+    <td>${kids.map(k=>`<span class="ok">✓ ${esc(k.no)}</span>`).join(' ')} ${T.next.map(n=>`<button class="btn sm" onclick="App.makeFrom('${b.id}','${n}')">→ ${TYPES[n].name}</button>`).join(' ')}</td>
+    <td class="n" style="white-space:nowrap"><button class="btn sec sm" onclick="App.printBill('${b.id}')">Print</button> <button class="btn sec sm" onclick="App.pdf('doc','${b.id}')">PDF</button> <button class="btn sec sm" onclick="App.editBill('${b.id}')">Edit</button> <button class="btn sec sm" onclick="App.delBill('${b.id}')">Delete</button></td></tr>`; }).join('');
+}
+function vBills(){
+  const T = TYPES[listType];
+  return `<div class="card"><div class="row" style="margin-bottom:10px"><h2 style="margin:0">${T.n}. ${T.name}</h2><span class="spacer"></span>
+    <input style="max-width:260px" placeholder="Search number or name" value="${esc(q.bills)}" oninput="App.search('bills',this.value)">
+    <button class="btn" onclick="App.newBill('${listType}')">+ New ${T.name}</button></div>
+    <div class="scroll"><table><thead><tr><th>No</th><th>Date</th><th>${T.side==='pub'?'Publisher':'School'}</th><th class="n">Books</th><th class="n">Amount ₹</th><th>Next step</th><th></th></tr></thead><tbody id="billrows">${billRows()}</tbody></table></div></div>`;
+}
+
+/* ---------- PUBLISHERS ---------- */
+function pubLedger(pid){
+  const p = publisher(pid), e=[], op = num(p.opening);
+  if (op) e.push({date:'', text:'Opening balance', dr:op, cr:0});
+  db.docs.filter(d=>d.type==='pb' && d.partyId===pid).forEach(d=>e.push({date:d.date, text:'Purchase '+d.no+(d.ref?' (their bill '+d.ref+')':''), dr:billCalc(d).total, cr:0}));
+  db.paid.filter(x=>x.publisherId===pid).forEach(x=>e.push({date:x.date, text:'Paid – '+x.mode+(x.ref?' '+x.ref:''), dr:0, cr:num(x.amount)}));
+  db.pubret.filter(r=>r.publisherId===pid).forEach(r=>e.push({date:r.date, text:'Books sent back '+r.no+' ('+r.billNo+')', dr:0, cr:num(r.total)}));
+  e.sort((x,y)=>(x.date||'').localeCompare(y.date||''));
+  let bal=0; e.forEach(x=>{ bal+=x.dr-x.cr; x.bal=bal; });
+  return e;
+}
+const pubBalance = pid => { const l=pubLedger(pid); return l.length ? l[l.length-1].bal : 0; };
+let editPub = null;
+function vPubs(){
+  const p = editPub ? publisher(editPub) : {};
+  const f = (id,label,val,type='text') => `<label>${label}<input id="u_${id}" type="${type}" value="${esc(val??'')}"></label>`;
+  const list = [...db.publishers].sort((a,b)=>a.name.localeCompare(b.name));
+  return `<div class="card"><h2>${editPub?'Edit publisher':'Add a publisher'}</h2>
+    <div class="grid">${f('name','Publisher name *',p.name)}${f('phone','Phone',p.phone)}${f('gstin','GST number',p.gstin)}${f('disc','Discount they give us %',p.disc,'number')}${f('opening','Old amount we owe ₹',p.opening,'number')}</div>
+    <label>Address<textarea id="u_address">${esc(p.address)}</textarea></label>
+    <div class="row"><button class="btn" onclick="App.savePub()">${editPub?'Save changes':'Add publisher'}</button>${editPub?'<button class="btn sec" onclick="App.cancelPub()">Cancel</button>':''}</div></div>
+    <div class="card"><h3>Publishers (${list.length})</h3><div class="scroll"><table><tr><th>Publisher</th><th>Phone</th><th class="n">We owe ₹</th><th></th></tr>
+    ${list.length?list.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.phone)}</td><td class="n">${money(pubBalance(x.id))}</td>
+      <td class="n"><button class="btn sec sm" onclick="App.printPubStatement('${x.id}')">Statement</button> <button class="btn sec sm" onclick="App.pdf('pub','${x.id}')">PDF</button> <button class="btn sec sm" onclick="App.editPub('${x.id}')">Edit</button> <button class="btn sec sm" onclick="App.delPub('${x.id}')">Delete</button></td></tr>`).join(''):'<tr><td colspan="4" class="muted">No publishers yet.</td></tr>'}</table></div></div>`;
+}
+function savePub(){
+  const g = k => $('#u_'+k).value.trim();
+  if (!g('name')) return alert('Enter the publisher name.');
+  const rec = {name:g('name'),phone:g('phone'),gstin:g('gstin').toUpperCase(),disc:num(g('disc')),opening:num(g('opening')),address:g('address')};
+  if (sameName(db.publishers,rec.name,editPub) && !confirm('A publisher called "'+rec.name+'" already exists. Save another one?')) return;
+  if (editPub) Object.assign(db.publishers.find(x=>x.id===editPub), rec);
+  else db.publishers.push(Object.assign({id:uid()}, rec));
+  editPub=null; save(); render(); toast('Publisher saved');
+}
+
+/* ---------- STOCK ---------- */
+const bookKey = b => [b.title,b.publisher,b.cls].map(x=>String(x||'').trim().toLowerCase()).join('|');
+function stockRows(){
+  const m = new Map();
+  const add = (l,k,n) => { const key=bookKey(l); const r=m.get(key)||{title:l.title,publisher:l.publisher,cls:l.cls,open:0,inn:0,out:0,back:0,sent:0}; r[k]+=num(n); m.set(key,r); };
+  const from = d => d.fromId ? findDoc(d.fromId) : null;
+  db.books.forEach(b=>{ if (num(b.opening)) add(b,'open',b.opening); });
+  db.docs.forEach(d=>{
+    if (d.type==='grn' || (d.type==='pb' && !(from(d)&&from(d).type==='grn'))) d.lines.forEach(l=>add(l,'inn',l.qty));
+    if (d.type==='dc') d.lines.forEach(l=>add(l,'out',l.qty));
+  });
+  db.bills.forEach(b=>{
+    const src=from(b);
+    const viaChallan = src && (src.type==='dc' || childrenOf(src.id).some(c=>c.type==='dc'));
+    if (!viaChallan) b.lines.forEach(l=>add(l,'out',l.qty));
+  });
+  db.returns.forEach(r=>r.lines.forEach(l=>add(l,'back',l.qty)));
+  db.pubret.forEach(r=>r.lines.forEach(l=>add(l,'sent',l.qty)));
+  const rows = [...m.values()].sort((a,b)=>String(a.cls||'').localeCompare(String(b.cls||''),undefined,{numeric:true})||a.title.localeCompare(b.title));
+  rows.forEach(r=>r.hand = r.open+r.inn-r.out+r.back-r.sent);
+  return rows;
+}
+function vStock(){
+  const rows = stockRows();
+  return `<div class="card"><h2>Stock</h2><p class="muted" style="margin-top:-6px">Opening = books you already had (enter in Books). In = received from publishers. Out = sent to schools. A minus number means something is not entered yet.</p>
+    <div class="scroll"><table><tr><th>Book</th><th>Publisher</th><th>Class</th><th class="n">Opening</th><th class="n">In</th><th class="n">Out</th><th class="n">Back from schools</th><th class="n">Sent back to publisher</th><th class="n">In hand</th></tr>
+    ${rows.length?rows.map(r=>`<tr><td>${esc(r.title)}</td><td>${esc(r.publisher)}</td><td>${esc(r.cls)}</td><td class="n">${r.open}</td><td class="n">${r.inn}</td><td class="n">${r.out}</td><td class="n">${r.back}</td><td class="n">${r.sent}</td><td class="n ${r.hand<0?'due':''}"><b>${r.hand}</b></td></tr>`).join(''):'<tr><td colspan="9" class="muted">No stock entries yet.</td></tr>'}</table></div></div>`;
+}
+
+/* ---------- RETURNS TO PUBLISHERS ---------- */
+let pret = {pubId:'',billId:'',date:'',qty:{},note:''};
+const sentBack = (billId,idx) => db.pubret.filter(r=>r.billId===billId).reduce((a,r)=>a+r.lines.filter(x=>x.idx===idx).reduce((t,x)=>t+num(x.qty),0),0);
+function pretTotal(){
+  const b = db.docs.find(x=>x.id===pret.billId); if(!b) return 0;
+  return Math.round(b.lines.reduce((a,l,i)=>a+num(pret.qty[i])*unitValue(l),0));
+}
+function vPubRet(){
+  if (!pret.date) pret.date = today();
+  const bills = db.docs.filter(d=>d.type==='pb' && d.partyId===pret.pubId).sort((a,b)=>b.date.localeCompare(a.date));
+  const b = db.docs.find(x=>x.id===pret.billId);
+  let h = `<div class="card"><h2>Books sent back to a publisher</h2><p class="muted" style="margin-top:-6px">Choose the publisher and their purchase bill, then enter how many of each book you sent back. The money is taken off what you owe.</p>
+    <div class="grid">
+      <label>Publisher<select onchange="App.pretSet('pubId',this.value)"><option value="">— choose publisher —</option>${db.publishers.map(p=>`<option value="${p.id}" ${p.id===pret.pubId?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label>
+      <label>Purchase bill<select onchange="App.pretSet('billId',this.value)"><option value="">— choose bill —</option>${bills.map(x=>`<option value="${x.id}" ${x.id===pret.billId?'selected':''}>${esc(x.no)}${x.ref?' / '+esc(x.ref):''} · ${fmtDate(x.date)} · ₹${money(billCalc(x).total)}</option>`).join('')}</select></label>
+      <label>Date<input type="date" value="${pret.date}" oninput="App.pretDate(this.value)"></label>
+    </div>`;
+  if (b){
+    h += `<div class="scroll"><table><tr><th>Book</th><th>Class</th><th class="n">Bought</th><th class="n">Already sent back</th><th class="n">Sending back now</th><th class="n">Value each ₹</th><th class="n">Less ₹</th></tr>
+      ${b.lines.map((l,i)=>{ const left=num(l.qty)-sentBack(b.id,i); return `<tr><td>${esc(l.title)}</td><td>${esc(l.cls)}</td><td class="n">${l.qty}</td><td class="n">${sentBack(b.id,i)}</td>
+        <td class="n"><input type="number" min="0" max="${left}" style="width:90px" value="${esc(pret.qty[i]||'')}" ${left<=0?'disabled':''} oninput="App.pretQty(${i},this.value)"></td>
+        <td class="n">${money(unitValue(l))}</td><td class="n" id="pc${i}">${money(num(pret.qty[i])*unitValue(l))}</td></tr>`; }).join('')}
+      </table></div>
+      <p style="text-align:right;font-size:18px"><b>Total: ₹ <span id="pctotal">${money(pretTotal())}</span></b></p>
+      <label>Note (optional)<input value="${esc(pret.note)}" oninput="App.pretNote(this.value)"></label>
+      <div class="row"><button class="btn" onclick="App.savePret(true)">Save &amp; print</button><button class="btn sec" onclick="App.savePret(false)">Save</button></div>`;
+  }
+  const list=[...db.pubret].sort((a,b)=>b.date.localeCompare(a.date));
+  return h + `<div class="scroll" style="margin-top:14px"><table><tr><th>No</th><th>Date</th><th>Publisher</th><th>Against</th><th class="n">Books</th><th class="n">Amount ₹</th><th></th></tr>
+    ${list.length?list.map(r=>`<tr><td>${esc(r.no)}</td><td>${fmtDate(r.date)}</td><td>${esc(publisher(r.publisherId).name)}</td><td>${esc(r.billNo)}</td><td class="n">${r.lines.reduce((a,x)=>a+num(x.qty),0)}</td><td class="n">${money(r.total)}</td>
+      <td class="n"><button class="btn sec sm" onclick="App.printPret('${r.id}')">Print</button> <button class="btn sec sm" onclick="App.pdf('pret','${r.id}')">PDF</button> <button class="btn sec sm" onclick="App.delPret('${r.id}')">Delete</button></td></tr>`).join(''):'<tr><td colspan="7" class="muted">Nothing sent back yet.</td></tr>'}</table></div></div>`;
+}
+function savePret(print){
+  const b = db.docs.find(x=>x.id===pret.billId); if(!b) return alert('Choose a purchase bill.');
+  const lines=[];
+  for (let i=0;i<b.lines.length;i++){
+    const n=num(pret.qty[i]); if(n<=0) continue;
+    const left=num(b.lines[i].qty)-sentBack(b.id,i);
+    if (n>left) return alert(`"${b.lines[i].title}": only ${left} can be sent back.`);
+    const l=b.lines[i]; lines.push({idx:i,title:l.title,publisher:l.publisher,cls:l.cls,qty:n,unit:unitValue(l)});
+  }
+  if (!lines.length) return alert('Enter how many books you sent back.');
+  const r = {id:uid(), no:'DN-'+db.seq.dn, date:pret.date||today(), publisherId:b.partyId, billId:b.id, billNo:b.no, lines, total:pretTotal(), note:pret.note||''};
+  db.pubret.push(r); db.seq.dn++; save();
+  pret = {pubId:r.publisherId,billId:'',date:today(),qty:{},note:''}; render(); toast('Return '+r.no+' saved');
+  if (print) printPret(r.id);
+}
+function printPret(id){
+  const r=db.pubret.find(x=>x.id===id); if(!r) return;
+  doPrint(`${head('Debit Note (Books Sent Back)')}
+    ${partyBlock(publisher(r.publisherId), `<b>No:</b> ${esc(r.no)}<br><b>Date:</b> ${fmtDate(r.date)}<br><b>Against:</b> ${esc(r.billNo)}`, 'Publisher')}
+    <table style="width:100%"><tr><th>#</th><th>Book</th><th>Publisher</th><th>Class</th><th class="n">Qty</th><th class="n">Value each</th><th class="n">Amount</th></tr>
+    ${r.lines.map((l,i)=>`<tr><td>${i+1}</td><td>${esc(l.title)}</td><td>${esc(l.publisher)}</td><td>${esc(l.cls)}</td><td class="n">${l.qty}</td><td class="n">${money(l.unit)}</td><td class="n">${money(l.qty*l.unit)}</td></tr>`).join('')}</table>
+    <table class="tot"><tr class="big"><td>Total ₹</td><td class="n">${money(r.total)}</td></tr></table>
+    <div class="words"><b>Amount in words:</b> ${words(r.total)}</div>${r.note?`<div>${esc(r.note)}</div>`:''}${sign()}`);
+}
+
+/* ---------- EXCEL EXPORT ---------- */
+let exp = {from:'', to:''};
+function vExport(){
+  const btn=(k,label)=>`<button class="btn sec" onclick="App.exportCsv('${k}')">${label}</button>`;
+  return `<div class="card"><h2>Excel export</h2><p class="muted" style="margin-top:-6px">Each button downloads one file that opens in Excel. Leave the dates empty for everything.</p>
+    <div class="grid"><label>From date<input type="date" value="${exp.from}" onchange="App.expSet('from',this.value)"></label><label>To date<input type="date" value="${exp.to}" onchange="App.expSet('to',this.value)"></label></div>
+    <h3>For the accountant</h3><div class="row" style="margin-bottom:16px">${btn('sales','Sales (invoices)')}${btn('salesitems','Sales, book by book')}${btn('purchases','Purchases')}${btn('schoolret','Returns from schools')}${btn('pubret','Returns to publishers')}${btn('received','Money received')}${btn('paid','Money paid')}</div>
+    <h3>Reports like his old software</h3><div class="row" style="margin-bottom:16px">${btn('poreg','Purchase orders')}${btn('purrate','Book-wise purchase rate')}${btn('avgrate','Purchase vs sale rate (average)')}${btn('monthly','Monthly sale &amp; purchase')}</div>
+    <h3>Position today (dates do not apply)</h3><div class="row">${btn('dues','Schools: pending')}${btn('owe','Publishers: to pay')}${btn('stock','Stock')}</div></div>`;
+}
+function exportData(k){
+  const inRange = x => (!exp.from || x.date>=exp.from) && (!exp.to || x.date<=exp.to);
+  const list = a => a.filter(inRange).sort((x,y)=>x.date.localeCompare(y.date));
+  const r2 = n => Math.round(num(n)*100)/100;
+  const qty = x => x.lines.reduce((a,l)=>a+num(l.qty),0);
+  const moneyCols = d => { const c=billCalc(d); return [c.qty, r2(c.gross), r2(c.disc), r2(c.net), r2(c.tax), r2(c.round), c.total]; };
+  const head7 = ['Books','Value at rate','Discount','Amount before GST','GST','Round off','Total'];
+  switch(k){
+    case 'sales': return [['Date','Invoice no','School','GSTIN',...head7], ...list(db.bills).map(b=>[fmtDate(b.date),b.no,school(b.schoolId).name,school(b.schoolId).gstin||'',...moneyCols(b)])];
+    case 'salesitems': return [['Date','Invoice no','School','Book','Publisher','Class','HSN','Qty','Rate','Discount %','GST %','Amount'], ...list(db.bills).flatMap(b=>b.lines.map(l=>[fmtDate(b.date),b.no,school(b.schoolId).name,l.title,l.publisher,l.cls,l.hsn,num(l.qty),num(l.rate),num(l.disc),num(l.gst),r2(lineCalc(l).total)]))];
+    case 'purchases': return [['Date','Voucher no',"Publisher's bill no",'Publisher','GSTIN',...head7], ...list(db.docs.filter(d=>d.type==='pb')).map(d=>[fmtDate(d.date),d.no,d.ref||'',publisher(d.partyId).name,publisher(d.partyId).gstin||'',...moneyCols(d)])];
+    case 'schoolret': return [['Date','Credit note no','School','Against invoice','Books','Amount'], ...list(db.returns).map(r=>[fmtDate(r.date),r.no,school(r.schoolId).name,r.billNo,qty(r),r.total])];
+    case 'pubret': return [['Date','Debit note no','Publisher','Against voucher','Books','Amount'], ...list(db.pubret).map(r=>[fmtDate(r.date),r.no,publisher(r.publisherId).name,r.billNo,qty(r),r.total])];
+    case 'received': return [['Date','Receipt no','School','Mode','Cheque / UTR','Amount'], ...list(db.payments).map(p=>[fmtDate(p.date),p.no,school(p.schoolId).name,p.mode,p.ref,num(p.amount)])];
+    case 'paid': return [['Date','Publisher','Mode','Cheque / UTR','Amount'], ...list(db.paid).map(p=>[fmtDate(p.date),publisher(p.publisherId).name,p.mode,p.ref,num(p.amount)])];
+    case 'poreg': return [['Date','Order no','Publisher','Books','Value at rate'], ...list(db.docs.filter(d=>d.type==='po')).map(d=>{ const c=billCalc(d); return [fmtDate(d.date),d.no,publisher(d.partyId).name,c.qty,r2(c.gross)]; })];
+    case 'purrate':
+    case 'avgrate': {
+      const m = new Map();
+      const add = (l,side) => { const key=bookKey(l); const r=m.get(key)||{title:l.title,publisher:l.publisher,cls:l.cls,pq:0,pv:0,pmin:null,pmax:null,sq:0,sv:0}; const q=num(l.qty); if(q<=0) return;
+        const v=lineCalc(l).net, unit=v/q;
+        if (side==='p'){ r.pq+=q; r.pv+=v; r.pmin=r.pmin==null?unit:Math.min(r.pmin,unit); r.pmax=r.pmax==null?unit:Math.max(r.pmax,unit); } else { r.sq+=q; r.sv+=v; }
+        m.set(key,r); };
+      list(db.docs.filter(d=>d.type==='pb')).forEach(d=>d.lines.forEach(l=>add(l,'p')));
+      if (k==='avgrate') list(db.bills).forEach(b=>b.lines.forEach(l=>add(l,'s')));
+      const rows=[...m.values()].sort((a,b)=>natural(a.publisher,b.publisher)||natural(a.title,b.title));
+      if (k==='purrate') return [['Publisher','Book','Class','Bought','Lowest rate','Highest rate','Average rate'], ...rows.filter(r=>r.pq).map(r=>[r.publisher,r.title,r.cls,r.pq,r2(r.pmin),r2(r.pmax),r2(r.pv/r.pq)])];
+      return [['Publisher','Book','Class','Bought','Avg purchase rate','Sold','Avg sale rate','Profit per book'], ...rows.map(r=>{ const pa=r.pq?r.pv/r.pq:null, sa=r.sq?r.sv/r.sq:null; return [r.publisher,r.title,r.cls,r.pq,pa==null?'':r2(pa),r.sq,sa==null?'':r2(sa),(pa!=null&&sa!=null)?r2(sa-pa):'']; })];
+    }
+    case 'monthly': {
+      const m=new Map(); const at=(d)=>{ const k=d.slice(0,7); return m.get(k)||m.set(k,{s:0,p:0,sr:0,pr:0}).get(k); };
+      list(db.bills).forEach(b=>at(b.date).s+=billCalc(b).total);
+      list(db.docs.filter(d=>d.type==='pb')).forEach(d=>at(d.date).p+=billCalc(d).total);
+      list(db.returns).forEach(r=>at(r.date).sr+=num(r.total));
+      list(db.pubret).forEach(r=>at(r.date).pr+=num(r.total));
+      return [['Month','Sales','Returns from schools','Net sales','Purchases','Returns to publishers','Net purchases'], ...[...m.entries()].sort((a,b)=>a[0].localeCompare(b[0])).map(([k,v])=>[k,r2(v.s),r2(v.sr),r2(v.s-v.sr),r2(v.p),r2(v.pr),r2(v.p-v.pr)])];
+    }
+    case 'dues': return [['School','Phone','Pending'], ...db.schools.map(x=>[x.name,x.phone,r2(balance(x.id))])];
+    case 'owe': return [['Publisher','Phone','To pay'], ...db.publishers.map(x=>[x.name,x.phone,r2(pubBalance(x.id))])];
+    case 'stock': return [['Book','Publisher','Class','Opening','In','Out','Back from schools','Sent back','In hand'], ...stockRows().map(r=>[r.title,r.publisher,r.cls,r.open,r.inn,r.out,r.back,r.sent,r.hand])];
+  }
+}
+function toCsv(rows){
+  return rows.map(r=>r.map(v=>{
+    let t = String(v ?? '');
+    if (typeof v!=='number' && /^[=+\-@]/.test(t)) t = "'"+t;   // stop Excel treating typed text as a formula
+    return /[",\n\r]/.test(t) ? '"'+t.replace(/"/g,'""')+'"' : t;
+  }).join(',')).join('\r\n');
+}
+function download(name,text,type){
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([text],{type})); a.download=name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+async function exportCsv(k){
+  const rows = exportData(k);
+  if (rows.length<2) return alert('Nothing to export for these dates.');
+  const name = k+'-'+today()+'.csv', text = '\ufeff'+toCsv(rows);
+  if (folderState==='ready'){
+    try{ await writeFile('excel/'+name, text); return toast('Saved in '+folder.name+' / excel'); }catch(e){}
+  }
+  download(name, text, 'text/csv;charset=utf-8');
+  toast('File downloaded');
+}
+
+/* ---------- PAYMENTS ---------- */
+function vPay(){
+  const list = [...db.payments].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,200);
+  return `<div class="card"><h2>Record a payment</h2>
+    <div class="grid">
+      <label>School<select id="p_school" onchange="App.payBal()">${schoolOptions('')}</select></label>
+      <label>Date<input id="p_date" type="date" value="${today()}"></label>
+      <label>Amount ₹<input id="p_amt" type="number" min="0"></label>
+      <label>Mode<select id="p_mode"><option>Cash</option><option>UPI</option><option>Cheque</option><option>Bank transfer</option></select></label>
+      <label>Cheque / UTR no<input id="p_ref"></label>
+      <label>Note<input id="p_note"></label>
+    </div>
+    <div class="row"><button class="btn" onclick="App.savePay(true)">Save &amp; print receipt</button><button class="btn sec" onclick="App.savePay(false)">Save</button><span id="paybal" class="muted"></span></div></div>
+    <div class="card"><h3>Payments received</h3><div class="scroll"><table><tr><th>Receipt</th><th>Date</th><th>School</th><th>Mode</th><th>Ref</th><th class="n">Amount ₹</th><th></th></tr>
+    ${list.length?list.map(p=>`<tr><td>${esc(p.no||'')}</td><td>${fmtDate(p.date)}</td><td>${esc(school(p.schoolId).name)}</td><td>${esc(p.mode)}</td><td>${esc(p.ref)}</td><td class="n">${money(p.amount)}</td>
+      <td class="n"><button class="btn sec sm" onclick="App.printReceipt('${p.id}')">Receipt</button> <button class="btn sec sm" onclick="App.pdf('receipt','${p.id}')">PDF</button> <button class="btn sec sm" onclick="App.delPay('${p.id}')">Delete</button></td></tr>`).join(''):'<tr><td colspan="7" class="muted">No payments yet.</td></tr>'}</table></div></div>` + vPaid();
+}
+function vPaid(){
+  const list=[...db.paid].sort((a,b)=>b.date.localeCompare(a.date));
+  return `<div class="card"><h2>Money paid to publishers</h2><div class="grid">
+    <label>Publisher<select id="o_pub"><option value="">— choose publisher —</option>${db.publishers.map(p=>`<option value="${p.id}">${esc(p.name)} (owe ₹${money(pubBalance(p.id))})</option>`).join('')}</select></label>
+    <label>Date<input id="o_date" type="date" value="${today()}"></label>
+    <label>Amount ₹<input id="o_amt" type="number" min="0"></label>
+    <label>Mode<select id="o_mode"><option>Bank transfer</option><option>UPI</option><option>Cheque</option><option>Cash</option></select></label>
+    <label>Cheque / UTR no<input id="o_ref"></label></div>
+    <button class="btn" onclick="App.saveOut()">Save payment</button>
+    <div class="scroll" style="margin-top:12px"><table><tr><th>Date</th><th>Publisher</th><th>Mode</th><th>Ref</th><th class="n">Amount ₹</th><th></th></tr>
+    ${list.length?list.map(p=>`<tr><td>${fmtDate(p.date)}</td><td>${esc(publisher(p.publisherId).name)}</td><td>${esc(p.mode)}</td><td>${esc(p.ref)}</td><td class="n">${money(p.amount)}</td><td class="n"><button class="btn sec sm" onclick="App.delOut('${p.id}')">Delete</button></td></tr>`).join(''):'<tr><td colspan="6" class="muted">Nothing paid yet.</td></tr>'}</table></div></div>`;
+}
+function saveOut(){
+  const pid=$('#o_pub').value, amt=num($('#o_amt').value);
+  if (!pid) return alert('Please choose a publisher.');
+  if (amt<=0) return alert('Enter the amount paid.');
+  db.paid.push({id:uid(), date:$('#o_date').value||today(), publisherId:pid, amount:amt, mode:$('#o_mode').value, ref:$('#o_ref').value.trim()});
+  db.seq.paid++; save(); render(); toast('Payment saved');
+}
+function savePay(print){
+  const sid=$('#p_school').value, amt=num($('#p_amt').value);
+  if (!sid) return alert('Please choose a school.');
+  if (amt<=0) return alert('Enter the amount received.');
+  const p = {id:uid(), no:db.settings.rcptPrefix+db.seq.rcpt, date:$('#p_date').value||today(), schoolId:sid, amount:amt, mode:$('#p_mode').value, ref:$('#p_ref').value.trim(), note:$('#p_note').value.trim()};
+  db.payments.push(p); db.seq.rcpt++; save(); render(); toast('Payment saved');
+  if (print) printReceipt(p.id);
+}
+
+/* ---------- RETURNS ---------- */
+function returnedQty(billId, idx){
+  return db.returns.filter(r=>r.billId===billId).reduce((a,r)=>a+r.lines.filter(x=>x.idx===idx).reduce((s,x)=>s+num(x.qty),0),0);
+}
+const unitValue = l => num(l.qty) ? lineCalc(l).total/num(l.qty) : 0;
+function retCredit(){
+  const b = db.bills.find(x=>x.id===ret.billId); if(!b) return 0;
+  return Math.round(b.lines.reduce((a,l,i)=>a+num(ret.qty[i])*unitValue(l),0));
+}
+function vRet(){
+  const bills = db.bills.filter(b=>b.schoolId===ret.schoolId).sort((a,b)=>b.date.localeCompare(a.date));
+  const b = db.bills.find(x=>x.id===ret.billId);
+  let h = `<div class="card"><h2>Books returned by a school</h2><p class="muted" style="margin-top:-6px">Choose the school and the bill, then enter how many of each book came back. The money is taken off what the school owes.</p>
+    <div class="grid">
+      <label>School<select onchange="App.retSet('schoolId',this.value)">${schoolOptions(ret.schoolId)}</select></label>
+      <label>Against bill<select onchange="App.retSet('billId',this.value)"><option value="">— choose bill —</option>${bills.map(x=>`<option value="${x.id}" ${x.id===ret.billId?'selected':''}>${esc(x.no)} · ${fmtDate(x.date)} · ₹${money(billCalc(x).total)}</option>`).join('')}</select></label>
+      <label>Return date<input type="date" value="${ret.date}" oninput="App.retDate(this.value)"></label>
+    </div>`;
+  if (b){
+    h += `<div class="scroll"><table><tr><th>Book</th><th>Class</th><th class="n">Sold</th><th class="n">Already returned</th><th class="n">Returning now</th><th class="n">Value each ₹</th><th class="n">Credit ₹</th></tr>
+      ${b.lines.map((l,i)=>{ const left=num(l.qty)-returnedQty(b.id,i); return `<tr><td>${esc(l.title)}</td><td>${esc(l.cls)}</td><td class="n">${l.qty}</td><td class="n">${returnedQty(b.id,i)}</td>
+        <td class="n"><input type="number" min="0" max="${left}" style="width:90px" value="${esc(ret.qty[i]||'')}" ${left<=0?'disabled':''} oninput="App.retQty(${i},this.value)"></td>
+        <td class="n">${money(unitValue(l))}</td><td class="n" id="rc${i}">${money(num(ret.qty[i])*unitValue(l))}</td></tr>`; }).join('')}
+      </table></div>
+      <p style="text-align:right;font-size:18px"><b>Total credit: ₹ <span id="rctotal">${money(retCredit())}</span></b></p>
+      <label>Note (optional)<input value="${esc(ret.note)}" oninput="App.retNote(this.value)"></label>
+      <div class="row"><button class="btn" onclick="App.saveRet(true)">Save &amp; print</button><button class="btn sec" onclick="App.saveRet(false)">Save</button></div>`;
+  }
+  h += `</div>`;
+  const list = [...db.returns].sort((a,b)=>b.date.localeCompare(a.date));
+  h += `<div class="card"><h3>Past returns</h3><div class="scroll"><table><tr><th>No</th><th>Date</th><th>School</th><th>Against bill</th><th class="n">Books</th><th class="n">Credit ₹</th><th></th></tr>
+    ${list.length?list.map(r=>`<tr><td>${esc(r.no)}</td><td>${fmtDate(r.date)}</td><td>${esc(school(r.schoolId).name)}</td><td>${esc(r.billNo)}</td><td class="n">${r.lines.reduce((a,x)=>a+num(x.qty),0)}</td><td class="n">${money(r.total)}</td>
+      <td class="n"><button class="btn sec sm" onclick="App.printReturn('${r.id}')">Print</button> <button class="btn sec sm" onclick="App.pdf('return','${r.id}')">PDF</button> <button class="btn sec sm" onclick="App.delRet('${r.id}')">Delete</button></td></tr>`).join(''):'<tr><td colspan="7" class="muted">No returns yet.</td></tr>'}</table></div></div>`;
+  return h;
+}
+function saveRet(print){
+  const b = db.bills.find(x=>x.id===ret.billId); if(!b) return alert('Choose a bill.');
+  const lines=[];
+  for (let i=0;i<b.lines.length;i++){
+    const n=num(ret.qty[i]); if(n<=0) continue;
+    const left=num(b.lines[i].qty)-returnedQty(b.id,i);
+    if (n>left) return alert(`"${b.lines[i].title}": only ${left} can be returned.`);
+    const l=b.lines[i]; lines.push({idx:i,title:l.title,publisher:l.publisher,cls:l.cls,qty:n,unit:unitValue(l)});
+  }
+  if (!lines.length) return alert('Enter how many books came back.');
+  const r = {id:uid(), no:db.settings.retPrefix+db.seq.ret, date:ret.date||today(), schoolId:b.schoolId, billId:b.id, billNo:b.no, lines, total:retCredit(), note:ret.note||''};
+  db.returns.push(r); db.seq.ret++; save();
+  ret = {schoolId:r.schoolId,billId:'',date:today(),qty:{},note:''}; render();
+  if (print) printReturn(r.id);
+}
+
+/* ---------- SCHOOLS ---------- */
+function vSchools(){
+  const s = editSchool ? db.schools.find(x=>x.id===editSchool) : {};
+  const f = (id,label,val,type='text') => `<label>${label}<input id="s_${id}" type="${type}" value="${esc(val??'')}"></label>`;
+  const list = [...db.schools].sort((a,b)=>a.name.localeCompare(b.name));
+  return `<div class="card"><h2>${editSchool?'Edit school':'Add a school'}</h2>
+    <div class="grid">${f('name','School name *',s.name)}${f('contact','Contact person',s.contact)}${f('phone','Phone',s.phone)}${f('gstin','GST number (if any)',s.gstin)}
+    ${f('disc','Usual discount %',s.disc,'number')}${f('opening','Old pending amount ₹ (before this software)',s.opening,'number')}</div>
+    <label>Address<textarea id="s_address">${esc(s.address)}</textarea></label>
+    <div class="row"><button class="btn" onclick="App.saveSchool()">${editSchool?'Save changes':'Add school'}</button>${editSchool?'<button class="btn sec" onclick="App.cancelSchool()">Cancel</button>':''}</div></div>
+    <div class="card"><h3>Schools (${list.length})</h3><div class="scroll"><table><tr><th>School</th><th>Contact</th><th>Phone</th><th class="n">Disc %</th><th class="n">Pending ₹</th><th></th></tr>
+    ${list.length?list.map(x=>{ const bal=balance(x.id); return `<tr><td>${esc(x.name)}</td><td>${esc(x.contact)}</td><td>${esc(x.phone)}</td><td class="n">${num(x.disc)}</td><td class="n ${bal>0.5?'due':''}">${money(bal)}</td>
+      <td class="n"><button class="btn sec sm" onclick="App.printStatement('${x.id}')">Statement</button> <button class="btn sec sm" onclick="App.pdf('school','${x.id}')">PDF</button> <button class="btn sec sm" onclick="App.editSchool('${x.id}')">Edit</button> <button class="btn sec sm" onclick="App.delSchool('${x.id}')">Delete</button></td></tr>`; }).join(''):'<tr><td colspan="6" class="muted">No schools yet.</td></tr>'}</table></div></div>`;
+}
+function saveSchool(){
+  const g = k => $('#s_'+k).value.trim();
+  if (!g('name')) return alert('Enter the school name.');
+  const rec = {name:g('name'),contact:g('contact'),phone:g('phone'),gstin:g('gstin').toUpperCase(),disc:num(g('disc')),opening:num(g('opening')),address:g('address')};
+  if (sameName(db.schools,rec.name,editSchool) && !confirm('A school called "'+rec.name+'" already exists. Save another one?')) return;
+  if (editSchool) Object.assign(db.schools.find(x=>x.id===editSchool), rec);
+  else db.schools.push(Object.assign({id:uid()}, rec));
+  editSchool=null; save(); render(); toast('School saved');
+}
+
+/* ---------- BOOKS ---------- */
+function bookRows(){
+  const s=q.books.toLowerCase();
+  const list=sortedBooks()
+    .filter(b=>!s || bookLabel(b).toLowerCase().includes(s));
+  if (!list.length) return `<tr><td colspan="7" class="muted">No books yet.</td></tr>`;
+  return list.map(b=>`<tr><td>${esc(b.title)}</td><td>${esc(b.publisher)}</td><td>${esc(b.cls)}</td><td class="n">${money(b.mrp)}</td><td class="n">${num(b.gst)}</td><td class="n">${num(b.opening)}</td>
+    <td class="n"><button class="btn sec sm" onclick="App.editBook('${b.id}')">Edit</button> <button class="btn sec sm" onclick="App.delBook('${b.id}')">Delete</button></td></tr>`).join('');
+}
+function vBooks(){
+  const b = editBook ? db.books.find(x=>x.id===editBook) : {gst:0,hsn:'4901'};
+  const f = (id,label,val,type='text') => `<label>${label}<input id="k_${id}" type="${type}" value="${esc(val??'')}"></label>`;
+  return `<div class="card"><h2>${editBook?'Edit book':'Add a book'}</h2>
+    <div class="grid">${f('title','Book name *',b.title)}${f('publisher','Publisher',b.publisher)}${f('cls','Class',b.cls)}${f('mrp','Rate / MRP ₹',b.mrp,'number')}${f('opening','Books already in your shop (opening stock)',b.opening,'number')}
+    ${f('gst','GST % (books are 0)',b.gst,'number')}${f('hsn','HSN code',b.hsn)}</div>
+    <div class="row"><button class="btn" onclick="App.saveBook()">${editBook?'Save changes':'Add book'}</button>${editBook?'<button class="btn sec" onclick="App.cancelBook()">Cancel</button>':''}</div></div>
+    <div class="card"><h3>2027 publisher price lists</h3>
+    <p class="muted" style="margin-top:0">Ready-made lists from the 2027 order forms (rate = printed list price, discount is set per school). Books you already have are not doubled, and your opening stock is kept.</p>
+    <div class="row">${PUBS().map(p=>`<button class="btn sec sm" onclick="App.loadList('${esc(p[0])}')">${esc(p[0])} (${p[1]})</button>`).join('')}</div>
+    <div class="row" style="margin-top:10px"><button class="btn" onclick="App.loadList('')">Load all ${CATALOG.length} books</button></div></div>
+    <div class="card"><h3>Add many books at once</h3>
+    <p class="muted" style="margin-top:0">Copy these columns from Excel and paste below: <b>Book name, Publisher, Class, Rate</b>, and if you like a 5th: <b>Books already in your shop</b>. One book per line.</p>
+    <textarea id="bulk" placeholder="New Maths Magic	Oxford	3	345&#10;English Reader	Orient	3	280"></textarea>
+    <div class="row" style="margin-top:8px"><button class="btn sec" onclick="App.bulkBooks()">Add these books</button></div></div>
+    <div class="card"><div class="row" style="margin-bottom:10px"><h3 style="margin:0">Books (${db.books.length})</h3><span class="spacer"></span>
+    <input style="max-width:260px" placeholder="Search books" value="${esc(q.books)}" oninput="App.search('books',this.value)"></div>
+    <div class="scroll"><table><thead><tr><th>Book</th><th>Publisher</th><th>Class</th><th class="n">Rate ₹</th><th class="n">GST %</th><th class="n">Opening</th><th></th></tr></thead><tbody id="bookrows">${bookRows()}</tbody></table></div></div>`;
+}
+function saveBook(){
+  const g = k => $('#k_'+k).value.trim();
+  if (!g('title')) return alert('Enter the book name.');
+  const rec = {title:g('title'),publisher:g('publisher'),cls:g('cls'),mrp:num(g('mrp')),gst:num(g('gst')),hsn:g('hsn'),opening:num(g('opening'))};
+  if (!editBook && db.books.some(b=>bookKey(b)===bookKey(rec)) && !confirm('This book is already in the list. Add it again?')) return;
+  if (editBook) Object.assign(db.books.find(x=>x.id===editBook), rec);
+  else db.books.push(Object.assign({id:uid()}, rec));
+  editBook=null; save(); render(); toast('Book saved');
+}
+const CATALOG = `Combo Box Nursery (8 Books)	Ace - Gabriel	Nursery	1695
+Combo Box L.K.G (9 Books)	Ace - Gabriel	LKG	1995
+Combo Box U.K.G (10 Books)	Ace - Gabriel	UKG	1995
+दीपमाला हिन्दी पाठ्यपुस्तक-1	Ace - Gabriel	1	260
+दीपमाला हिन्दी पाठ्यपुस्तक-2	Ace - Gabriel	2	280
+दीपमाला हिन्दी पाठ्यपुस्तक-3	Ace - Gabriel	3	290
+दीपमाला हिन्दी पाठ्यपुस्तक-4	Ace - Gabriel	4	295
+दीपमाला हिन्दी पाठ्यपुस्तक-5	Ace - Gabriel	5	299
+दीपमाला हिन्दी पाठ्यपुस्तक-6	Ace - Gabriel	6	325
+दीपमाला हिन्दी पाठ्यपुस्तक-7	Ace - Gabriel	7	335
+दीपमाला हिन्दी पाठ्यपुस्तक-8	Ace - Gabriel	8	345
+व्याकरण प्रवाह-1	Ace - Gabriel	1	185
+व्याकरण प्रवाह-2	Ace - Gabriel	2	215
+व्याकरण प्रवाह-3	Ace - Gabriel	3	235
+व्याकरण प्रवाह-4	Ace - Gabriel	4	240
+व्याकरण प्रवाह-5	Ace - Gabriel	5	250
+व्याकरण प्रवाह-6	Ace - Gabriel	6	295
+व्याकरण प्रवाह-7	Ace - Gabriel	7	315
+व्याकरण प्रवाह-8	Ace - Gabriel	8	335
+Communicative-1	Ace - Gabriel	1	235
+Communicative-2	Ace - Gabriel	2	250
+Communicative-3	Ace - Gabriel	3	270
+Communicative-4	Ace - Gabriel	4	290
+Communicative-5	Ace - Gabriel	5	310
+Communicative-6	Ace - Gabriel	6	295
+Communicative-7	Ace - Gabriel	7	315
+Communicative-8	Ace - Gabriel	8	335
+Innovative Grammar-1	Ace - Gabriel	1	185
+Innovative Grammar-2	Ace - Gabriel	2	215
+Innovative Grammar-3	Ace - Gabriel	3	250
+Innovative Grammar-4	Ace - Gabriel	4	270
+Innovative Grammar-5	Ace - Gabriel	5	295
+Innovative Grammar-6	Ace - Gabriel	6	315
+Innovative Grammar-7	Ace - Gabriel	7	320
+Innovative Grammar-8	Ace - Gabriel	8	335
+Interactive Science-1	Ace - Gabriel	1	235
+Interactive Science-2	Ace - Gabriel	2	250
+Interactive Science-3	Ace - Gabriel	3	270
+Interactive Science-4	Ace - Gabriel	4	295
+Interactive Science-5	Ace - Gabriel	5	299
+Interactive Science-6	Ace - Gabriel	6	420
+Interactive Science-7	Ace - Gabriel	7	435
+Interactive Science-8	Ace - Gabriel	8	455
+Challenging Mathematics-1	Ace - Gabriel	1	325
+Challenging Mathematics-2	Ace - Gabriel	2	375
+Challenging Mathematics-3	Ace - Gabriel	3	395
+Challenging Mathematics-4	Ace - Gabriel	4	410
+Challenging Mathematics-5	Ace - Gabriel	5	440
+Challenging Mathematics-6	Ace - Gabriel	6	430
+Challenging Mathematics-7	Ace - Gabriel	7	435
+Challenging Mathematics-8	Ace - Gabriel	8	435
+World We Live In-1	Ace - Gabriel	1	235
+World We Live In-2	Ace - Gabriel	2	250
+World We Live In-3	Ace - Gabriel	3	270
+World We Live In-4	Ace - Gabriel	4	295
+World We Live In-5	Ace - Gabriel	5	299
+World We Live In-6	Ace - Gabriel	6	390
+World We Live In-7	Ace - Gabriel	7	400
+World We Live In-8	Ace - Gabriel	8	410
+Think About Environment-1	Ace - Gabriel	1	255
+Think About Environment-2	Ace - Gabriel	2	275
+Think About Environment-3	Ace - Gabriel	3	295
+Think About Environment-4	Ace - Gabriel	4	310
+Think About Environment-5	Ace - Gabriel	5	330
+What, When How-1	Ace - Gabriel	1	150
+What, When How-2	Ace - Gabriel	2	170
+What, When How-3	Ace - Gabriel	3	190
+What, When How-4	Ace - Gabriel	4	205
+What, When How-5	Ace - Gabriel	5	210
+What, When How-6	Ace - Gabriel	6	215
+What, When How-7	Ace - Gabriel	7	220
+What, When How-8	Ace - Gabriel	8	225
+Cyber World-1	Ace - Gabriel	1	185
+Cyber World-2	Ace - Gabriel	2	215
+Cyber World-3	Ace - Gabriel	3	240
+Cyber World-4	Ace - Gabriel	4	250
+Cyber World-5	Ace - Gabriel	5	270
+Cyber World-6	Ace - Gabriel	6	300
+Cyber World-7	Ace - Gabriel	7	335
+Cyber World-8	Ace - Gabriel	8	360
+संस्कृत प्रज्ञानम्-1	Ace - Gabriel	1	145
+संस्कृत प्रज्ञानम्-2	Ace - Gabriel	2	155
+संस्कृत प्रज्ञानम्-3	Ace - Gabriel	3	165
+संस्कृत प्रज्ञानम्-4	Ace - Gabriel	4	180
+संस्कृत प्रज्ञानम्-5	Ace - Gabriel	5	200
+संस्कृत प्रज्ञानम्-6	Ace - Gabriel	6	240
+संस्कृत प्रज्ञानम्-7	Ace - Gabriel	7	250
+संस्कृत प्रज्ञानम्-8	Ace - Gabriel	8	265
+Moral and Ethical Values-1	Ace - Gabriel	1	145
+Moral and Ethical Values-2	Ace - Gabriel	2	165
+Moral and Ethical Values-3	Ace - Gabriel	3	180
+Moral and Ethical Values-4	Ace - Gabriel	4	190
+Moral and Ethical Values-5	Ace - Gabriel	5	200
+Moral and Ethical Values-6	Ace - Gabriel	6	210
+Moral and Ethical Values-7	Ace - Gabriel	7	215
+Moral and Ethical Values-8	Ace - Gabriel	8	220
+Flair For Art-1	Ace - Gabriel	1	180
+Flair For Art-2	Ace - Gabriel	2	185
+Flair For Art-3	Ace - Gabriel	3	185
+Flair For Art-4	Ace - Gabriel	4	190
+Flair For Art-5	Ace - Gabriel	5	195
+Flair For Art-6	Ace - Gabriel	6	300
+Flair For Art-7	Ace - Gabriel	7	305
+Flair For Art-8	Ace - Gabriel	8	330
+Pathshala Box Nursery (7 Books)	Ace - Pathshala	Nursery	980
+Pathshala Box L.K.G (7 Books)	Ace - Pathshala	LKG	1030
+Pathshala Box U.K.G (9 Books)	Ace - Pathshala	UKG	1130
+हिन्दी सौरभ पाठ्यपुस्तक-1	Ace - Pathshala	1	145
+हिन्दी सौरभ पाठ्यपुस्तक-2	Ace - Pathshala	2	150
+हिन्दी सौरभ पाठ्यपुस्तक-3	Ace - Pathshala	3	155
+हिन्दी सौरभ पाठ्यपुस्तक-4	Ace - Pathshala	4	160
+हिन्दी सौरभ पाठ्यपुस्तक-5	Ace - Pathshala	5	170
+हिन्दी सौरभ पाठ्यपुस्तक-6	Ace - Pathshala	6	240
+हिन्दी सौरभ पाठ्यपुस्तक-7	Ace - Pathshala	7	255
+हिन्दी सौरभ पाठ्यपुस्तक-8	Ace - Pathshala	8	275
+व्याकरण सुधा-1	Ace - Pathshala	1	130
+व्याकरण सुधा-2	Ace - Pathshala	2	150
+व्याकरण सुधा-3	Ace - Pathshala	3	170
+व्याकरण सुधा-4	Ace - Pathshala	4	185
+व्याकरण सुधा-5	Ace - Pathshala	5	190
+व्याकरण सुधा-6	Ace - Pathshala	6	220
+व्याकरण सुधा-7	Ace - Pathshala	7	235
+व्याकरण सुधा-8	Ace - Pathshala	8	250
+English Reader-1	Ace - Pathshala	1	150
+English Reader-2	Ace - Pathshala	2	155
+English Reader-3	Ace - Pathshala	3	170
+English Reader-4	Ace - Pathshala	4	185
+English Reader-5	Ace - Pathshala	5	190
+English Reader-6	Ace - Pathshala	6	215
+English Reader-7	Ace - Pathshala	7	240
+English Reader-8	Ace - Pathshala	8	255
+English Grammar-1	Ace - Pathshala	1	130
+English Grammar-2	Ace - Pathshala	2	145
+English Grammar-3	Ace - Pathshala	3	150
+English Grammar-4	Ace - Pathshala	4	170
+English Grammar-5	Ace - Pathshala	5	185
+English Grammar-6	Ace - Pathshala	6	195
+English Grammar-7	Ace - Pathshala	7	220
+English Grammar-8	Ace - Pathshala	8	230
+आधुनिक गणित-1	Ace - Pathshala	1	195
+आधुनिक गणित-2	Ace - Pathshala	2	210
+आधुनिक गणित-3	Ace - Pathshala	3	235
+आधुनिक गणित-4	Ace - Pathshala	4	260
+आधुनिक गणित-5	Ace - Pathshala	5	265
+आधुनिक गणित-6	Ace - Pathshala	6	270
+आधुनिक गणित-7	Ace - Pathshala	7	270
+आधुनिक गणित-8	Ace - Pathshala	8	280
+विज्ञान एक खोज-1	Ace - Pathshala	1	150
+विज्ञान एक खोज-2	Ace - Pathshala	2	170
+विज्ञान एक खोज-3	Ace - Pathshala	3	185
+विज्ञान एक खोज-4	Ace - Pathshala	4	195
+विज्ञान एक खोज-5	Ace - Pathshala	5	210
+विज्ञान एक खोज-6	Ace - Pathshala	6	290
+विज्ञान एक खोज-7	Ace - Pathshala	7	290
+विज्ञान एक खोज-8	Ace - Pathshala	8	290
+हमारा समाज एवं पर्यावरण-1	Ace - Pathshala	1	150
+हमारा समाज एवं पर्यावरण-2	Ace - Pathshala	2	170
+हमारा समाज एवं पर्यावरण-3	Ace - Pathshala	3	185
+हमारा समाज एवं पर्यावरण-4	Ace - Pathshala	4	195
+हमारा समाज एवं पर्यावरण-5	Ace - Pathshala	5	210
+हमारा समाज एवं पर्यावरण-6	Ace - Pathshala	6	290
+हमारा समाज एवं पर्यावरण-7	Ace - Pathshala	7	290
+हमारा समाज एवं पर्यावरण-8	Ace - Pathshala	8	290
+संस्कृत ज्योति-1	Ace - Pathshala	1	115
+संस्कृत ज्योति-2	Ace - Pathshala	2	130
+संस्कृत ज्योति-3	Ace - Pathshala	3	150
+संस्कृत ज्योति-4	Ace - Pathshala	4	155
+संस्कृत ज्योति-5	Ace - Pathshala	5	170
+संस्कृत ज्योति-6	Ace - Pathshala	6	195
+संस्कृत ज्योति-7	Ace - Pathshala	7	200
+संस्कृत ज्योति-8	Ace - Pathshala	8	210
+कम्प्यूटर ज्ञान-1	Ace - Pathshala	1	135
+कम्प्यूटर ज्ञान-2	Ace - Pathshala	2	150
+कम्प्यूटर ज्ञान-3	Ace - Pathshala	3	170
+कम्प्यूटर ज्ञान-4	Ace - Pathshala	4	180
+कम्प्यूटर ज्ञान-5	Ace - Pathshala	5	185
+कम्प्यूटर ज्ञान-6	Ace - Pathshala	6	190
+कम्प्यूटर ज्ञान-7	Ace - Pathshala	7	195
+कम्प्यूटर ज्ञान-8	Ace - Pathshala	8	210
+Talk Time-1	Ace - Pathshala	1	130
+Talk Time-2	Ace - Pathshala	2	135
+Talk Time-3	Ace - Pathshala	3	150
+Talk Time-4	Ace - Pathshala	4	155
+Talk Time-5	Ace - Pathshala	5	170
+नैतिक शिक्षा एवं सामान्य ज्ञान-1	Ace - Pathshala	1	150
+नैतिक शिक्षा एवं सामान्य ज्ञान-2	Ace - Pathshala	2	165
+नैतिक शिक्षा एवं सामान्य ज्ञान-3	Ace - Pathshala	3	170
+नैतिक शिक्षा एवं सामान्य ज्ञान-4	Ace - Pathshala	4	185
+नैतिक शिक्षा एवं सामान्य ज्ञान-5	Ace - Pathshala	5	190
+नैतिक शिक्षा एवं सामान्य ज्ञान-6	Ace - Pathshala	6	195
+नैतिक शिक्षा एवं सामान्य ज्ञान-7	Ace - Pathshala	7	200
+नैतिक शिक्षा एवं सामान्य ज्ञान-8	Ace - Pathshala	8	210
+कला संगम-1	Ace - Pathshala	1	90
+कला संगम-2	Ace - Pathshala	2	95
+कला संगम-3	Ace - Pathshala	3	100
+कला संगम-4	Ace - Pathshala	4	105
+कला संगम-5	Ace - Pathshala	5	110
+कला संगम-6	Ace - Pathshala	6	125
+कला संगम-7	Ace - Pathshala	7	130
+कला संगम-8	Ace - Pathshala	8	135
+गृह विज्ञान-6	Ace - Pathshala	6	220
+गृह विज्ञान-7	Ace - Pathshala	7	235
+गृह विज्ञान-8	Ace - Pathshala	8	250
+पुस्तक कला-6	Ace - Pathshala	6	175
+पुस्तक कला-7	Ace - Pathshala	7	180
+पुस्तक कला-8	Ace - Pathshala	8	190
+अनामिका-1	Ace - Camael	1	165
+अनामिका-2	Ace - Camael	2	175
+अनामिका-3	Ace - Camael	3	190
+अनामिका-4	Ace - Camael	4	200
+अनामिका-5	Ace - Camael	5	205
+अनामिका-6	Ace - Camael	6	210
+अनामिका-7	Ace - Camael	7	215
+अनामिका-8	Ace - Camael	8	230
+व्याकरण-1	Ace - Camael	1	130
+व्याकरण-2	Ace - Camael	2	140
+व्याकरण-3	Ace - Camael	3	150
+व्याकरण-4	Ace - Camael	4	155
+व्याकरण-5	Ace - Camael	5	165
+व्याकरण-6	Ace - Camael	6	195
+व्याकरण-7	Ace - Camael	7	205
+व्याकरण-8	Ace - Camael	8	215
+Step Up-1	Ace - Camael	1	155
+Step Up-2	Ace - Camael	2	165
+Step Up-3	Ace - Camael	3	175
+Step Up-4	Ace - Camael	4	190
+Step Up-5	Ace - Camael	5	195
+Step Up-6	Ace - Camael	6	200
+Step Up-7	Ace - Camael	7	205
+Step Up-8	Ace - Camael	8	215
+Easy English Grammar-1	Ace - Camael	1	130
+Easy English Grammar-2	Ace - Camael	2	140
+Easy English Grammar-3	Ace - Camael	3	165
+Easy English Grammar-4	Ace - Camael	4	175
+Easy English Grammar-5	Ace - Camael	5	200
+Easy English Grammar-6	Ace - Camael	6	205
+Easy English Grammar-7	Ace - Camael	7	210
+Easy English Grammar-8	Ace - Camael	8	215
+Exploring Science-1	Ace - Camael	1	140
+Exploring Science-2	Ace - Camael	2	150
+Exploring Science-3	Ace - Camael	3	165
+Exploring Science-4	Ace - Camael	4	195
+Exploring Science-5	Ace - Camael	5	205
+Exploring Science-6	Ace - Camael	6	265
+Exploring Science-7	Ace - Camael	7	285
+Exploring Science-8	Ace - Camael	8	295
+Abacus Math Power-1	Ace - Camael	1	230
+Abacus Math Power-2	Ace - Camael	2	275
+Abacus Math Power-3	Ace - Camael	3	285
+Abacus Math Power-4	Ace - Camael	4	295
+Abacus Math Power-5	Ace - Camael	5	300
+Abacus Math Power-6	Ace - Camael	6	310
+Abacus Math Power-7	Ace - Camael	7	320
+Abacus Math Power-8	Ace - Camael	8	330
+Around The World-1	Ace - Camael	1	140
+Around The World-2	Ace - Camael	2	150
+Around The World-3	Ace - Camael	3	165
+Around The World-4	Ace - Camael	4	195
+Around The World-5	Ace - Camael	5	205
+Around The World-6	Ace - Camael	6	280
+Around The World-7	Ace - Camael	7	285
+Around The World-8	Ace - Camael	8	300
+Green World-1	Ace - Camael	1	165
+Green World-2	Ace - Camael	2	175
+Green World-3	Ace - Camael	3	190
+Green World-4	Ace - Camael	4	200
+Green World-5	Ace - Camael	5	210
+Brain Treasure-1	Ace - Camael	1	100
+Brain Treasure-2	Ace - Camael	2	110
+Brain Treasure-3	Ace - Camael	3	125
+Brain Treasure-4	Ace - Camael	4	135
+Brain Treasure-5	Ace - Camael	5	140
+Brain Treasure-6	Ace - Camael	6	140
+Brain Treasure-7	Ace - Camael	7	145
+Brain Treasure-8	Ace - Camael	8	150
+Digital World-1	Ace - Camael	1	130
+Digital World-2	Ace - Camael	2	140
+Digital World-3	Ace - Camael	3	160
+Digital World-4	Ace - Camael	4	170
+Digital World-5	Ace - Camael	5	180
+Digital World-6	Ace - Camael	6	200
+Digital World-7	Ace - Camael	7	220
+Digital World-8	Ace - Camael	8	250
+Raphael Bag+Study Table Nursery (8 Books)	Ace - Raphael	Nursery	2100
+Raphael Bag+Study Table L.K.G (9 Books)	Ace - Raphael	LKG	2350
+Raphael Bag+Study Table U.K.G (10 Books)	Ace - Raphael	UKG	2400
+निनाद हिन्दी पाठ्यपुस्तक-1	Ace - Raphael	1	260
+निनाद हिन्दी पाठ्यपुस्तक-2	Ace - Raphael	2	280
+निनाद हिन्दी पाठ्यपुस्तक-3	Ace - Raphael	3	295
+निनाद हिन्दी पाठ्यपुस्तक-4	Ace - Raphael	4	300
+निनाद हिन्दी पाठ्यपुस्तक-5	Ace - Raphael	5	320
+निनाद हिन्दी पाठ्यपुस्तक-6	Ace - Raphael	6	335
+निनाद हिन्दी पाठ्यपुस्तक-7	Ace - Raphael	7	355
+निनाद हिन्दी पाठ्यपुस्तक-8	Ace - Raphael	8	375
+उपवन-1	Ace - Raphael	1	200
+उपवन-2	Ace - Raphael	2	220
+उपवन-3	Ace - Raphael	3	240
+उपवन-4	Ace - Raphael	4	260
+उपवन-5	Ace - Raphael	5	295
+उपवन-6	Ace - Raphael	6	370
+उपवन-7	Ace - Raphael	7	395
+उपवन-8	Ace - Raphael	8	425
+New Path of English-1	Ace - Raphael	1	235
+New Path of English-2	Ace - Raphael	2	260
+New Path of English-3	Ace - Raphael	3	280
+New Path of English-4	Ace - Raphael	4	295
+New Path of English-5	Ace - Raphael	5	310
+New Path of English-6	Ace - Raphael	6	315
+New Path of English-7	Ace - Raphael	7	335
+New Path of English-8	Ace - Raphael	8	355
+The Grammar Navigator-1	Ace - Raphael	1	235
+The Grammar Navigator-2	Ace - Raphael	2	265
+The Grammar Navigator-3	Ace - Raphael	3	280
+The Grammar Navigator-4	Ace - Raphael	4	300
+The Grammar Navigator-5	Ace - Raphael	5	310
+The Grammar Navigator-6	Ace - Raphael	6	350
+The Grammar Navigator-7	Ace - Raphael	7	380
+The Grammar Navigator-8	Ace - Raphael	8	395
+The Brain Bridge-1	Ace - Raphael	1	235
+The Brain Bridge-2	Ace - Raphael	2	255
+The Brain Bridge-3	Ace - Raphael	3	275
+The Brain Bridge-4	Ace - Raphael	4	295
+The Brain Bridge-5	Ace - Raphael	5	299
+The Brain Bridge-6	Ace - Raphael	6	375
+The Brain Bridge-7	Ace - Raphael	7	380
+The Brain Bridge-8	Ace - Raphael	8	395
+Mastering Maths-1	Ace - Raphael	1	330
+Mastering Maths-2	Ace - Raphael	2	350
+Mastering Maths-3	Ace - Raphael	3	395
+Mastering Maths-4	Ace - Raphael	4	410
+Mastering Maths-5	Ace - Raphael	5	420
+Mastering Maths-6	Ace - Raphael	6	400
+Mastering Maths-7	Ace - Raphael	7	415
+Mastering Maths-8	Ace - Raphael	8	420
+Social Insight-1	Ace - Raphael	1	235
+Social Insight-2	Ace - Raphael	2	260
+Social Insight-3	Ace - Raphael	3	290
+Social Insight-4	Ace - Raphael	4	299
+Social Insight-5	Ace - Raphael	5	315
+Social Insight-6	Ace - Raphael	6	415
+Social Insight-7	Ace - Raphael	7	430
+Social Insight-8	Ace - Raphael	8	460
+Blue and Green Planet-1	Ace - Raphael	1	255
+Blue and Green Planet-2	Ace - Raphael	2	275
+Blue and Green Planet-3	Ace - Raphael	3	295
+Blue and Green Planet-4	Ace - Raphael	4	295
+Blue and Green Planet-5	Ace - Raphael	5	295
+Know The World-1	Ace - Raphael	1	190
+Know The World-2	Ace - Raphael	2	210
+Know The World-3	Ace - Raphael	3	230
+Know The World-4	Ace - Raphael	4	255
+Know The World-5	Ace - Raphael	5	260
+Know The World-6	Ace - Raphael	6	275
+Know The World-7	Ace - Raphael	7	280
+Know The World-8	Ace - Raphael	8	295
+Scrolling The Mouse-1	Ace - Raphael	1	185
+Scrolling The Mouse-2	Ace - Raphael	2	200
+Scrolling The Mouse-3	Ace - Raphael	3	240
+Scrolling The Mouse-4	Ace - Raphael	4	250
+Scrolling The Mouse-5	Ace - Raphael	5	270
+Scrolling The Mouse-6	Ace - Raphael	6	335
+Scrolling The Mouse-7	Ace - Raphael	7	355
+Scrolling The Mouse-8	Ace - Raphael	8	370
+संस्कृत सुबोध-1	Ace - Raphael	1	150
+संस्कृत सुबोध-2	Ace - Raphael	2	170
+संस्कृत सुबोध-3	Ace - Raphael	3	190
+संस्कृत सुबोध-4	Ace - Raphael	4	210
+संस्कृत सुबोध-5	Ace - Raphael	5	230
+संस्कृत सुबोध-6	Ace - Raphael	6	260
+संस्कृत सुबोध-7	Ace - Raphael	7	275
+संस्कृत सुबोध-8	Ace - Raphael	8	295
+The Right Path-1	Ace - Raphael	1	170
+The Right Path-2	Ace - Raphael	2	190
+The Right Path-3	Ace - Raphael	3	210
+The Right Path-4	Ace - Raphael	4	215
+The Right Path-5	Ace - Raphael	5	230
+The Right Path-6	Ace - Raphael	6	260
+The Right Path-7	Ace - Raphael	7	275
+The Right Path-8	Ace - Raphael	8	295
+Art Explorers-1	Ace - Raphael	1	185
+Art Explorers-2	Ace - Raphael	2	190
+Art Explorers-3	Ace - Raphael	3	210
+Art Explorers-4	Ace - Raphael	4	215
+Art Explorers-5	Ace - Raphael	5	220
+Art Explorers-6	Ace - Raphael	6	280
+Art Explorers-7	Ace - Raphael	7	310
+Art Explorers-8	Ace - Raphael	8	340
+Mastishk Ek Vigyaan-1	Ace - Raphael	1	185
+Mastishk Ek Vigyaan-2	Ace - Raphael	2	200
+Mastishk Ek Vigyaan-3	Ace - Raphael	3	215
+Mastishk Ek Vigyaan-4	Ace - Raphael	4	230
+Mastishk Ek Vigyaan-5	Ace - Raphael	5	260
+Mastishk Ek Vigyaan-6	Ace - Raphael	6	305
+Mastishk Ek Vigyaan-7	Ace - Raphael	7	320
+Mastishk Ek Vigyaan-8	Ace - Raphael	8	350
+Ganit Sadhana-1	Ace - Raphael	1	275
+Ganit Sadhana-2	Ace - Raphael	2	290
+Ganit Sadhana-3	Ace - Raphael	3	335
+Ganit Sadhana-4	Ace - Raphael	4	335
+Ganit Sadhana-5	Ace - Raphael	5	335
+Ganit Sadhana-6	Ace - Raphael	6	335
+Ganit Sadhana-7	Ace - Raphael	7	335
+Ganit Sadhana-8	Ace - Raphael	8	335
+Samajik Drishtikon-1	Ace - Raphael	1	185
+Samajik Drishtikon-2	Ace - Raphael	2	200
+Samajik Drishtikon-3	Ace - Raphael	3	215
+Samajik Drishtikon-4	Ace - Raphael	4	260
+Samajik Drishtikon-5	Ace - Raphael	5	265
+Jack & Jill Nursery (8 Books)	Ace - Combo	Nursery	1300
+Jack & Jill LKG (8 Books)	Ace - Combo	LKG	1400
+Jack & Jill UKG (9 Books)	Ace - Combo	UKG	1450
+Logos-1	Ace - Combo	1	2105
+Logos-2	Ace - Combo	2	2300
+Logos-3	Ace - Combo	3	2515
+Logos-4	Ace - Combo	4	2665
+Logos-5	Ace - Combo	5	2800
+Logos-6	Ace - Combo	6	3170
+Logos-7	Ace - Combo	7	3325
+Logos-8	Ace - Combo	8	3490
+Lore-1	Ace - Combo	1	1890
+Lore-2	Ace - Combo	2	2060
+Lore-3	Ace - Combo	3	2255
+Lore-4	Ace - Combo	4	2365
+Lore-5	Ace - Combo	5	2480
+Sunlight-1-1	Ace - Combo	1	545
+Sunlight-1-2	Ace - Combo	1	545
+Sunlight-2-1	Ace - Combo	2	585
+Sunlight-2-2	Ace - Combo	2	585
+Sunlight-3-1	Ace - Combo	3	695
+Sunlight-3-2	Ace - Combo	3	695
+Sunlight-4-1	Ace - Combo	4	865
+Sunlight-4-2	Ace - Combo	4	865
+Sunlight-5-1	Ace - Combo	5	925
+Sunlight-5-2	Ace - Combo	5	925
+Moonlight-1-1	Ace - Combo	1	465
+Moonlight-1-2	Ace - Combo	1	465
+Moonlight-2-1	Ace - Combo	2	545
+Moonlight-2-2	Ace - Combo	2	545
+Moonlight-3-1	Ace - Combo	3	755
+Moonlight-3-2	Ace - Combo	3	755
+Moonlight-4-1	Ace - Combo	4	885
+Moonlight-4-2	Ace - Combo	4	885
+Moonlight-5-1	Ace - Combo	5	960
+Moonlight-5-2	Ace - Combo	5	960
+Curio Nest-1-1	Ace - Combo	1	390
+Curio Nest-1-2	Ace - Combo	1	390
+Curio Nest-1-3	Ace - Combo	1	390
+Curio Nest-2-1	Ace - Combo	2	445
+Curio Nest-2-2	Ace - Combo	2	445
+Curio Nest-2-3	Ace - Combo	2	445
+Curio Nest-3-1	Ace - Combo	3	485
+Curio Nest-3-2	Ace - Combo	3	485
+Curio Nest-3-3	Ace - Combo	3	485
+Curio Nest-4-1	Ace - Combo	4	595
+Curio Nest-4-2	Ace - Combo	4	595
+Curio Nest-4-3	Ace - Combo	4	595
+Curio Nest-5-1	Ace - Combo	5	630
+Curio Nest-5-2	Ace - Combo	5	630
+Curio Nest-5-3	Ace - Combo	5	630
+N.B. Smart Learning Kit (9 Books) 1	NB Books (Mastermind)	1	1245
+N.B. Smart Learning Kit (9 Books) 2	NB Books (Mastermind)	2	1390
+N.B. Smart Learning Kit (9 Books) 3	NB Books (Mastermind)	3	1540
+N.B. Smart Learning Kit (9 Books) 4	NB Books (Mastermind)	4	1670
+N.B. Smart Learning Kit (9 Books) 5	NB Books (Mastermind)	5	1820
+N.B. हिन्दी 1	NB Books (Mastermind)	1	185
+N.B. हिन्दी 2	NB Books (Mastermind)	2	205
+N.B. हिन्दी 3	NB Books (Mastermind)	3	220
+N.B. हिन्दी 4	NB Books (Mastermind)	4	235
+N.B. हिन्दी 5	NB Books (Mastermind)	5	250
+N.B. हिन्दी 6	NB Books (Mastermind)	6	250
+N.B. हिन्दी 7	NB Books (Mastermind)	7	270
+N.B. हिन्दी 8	NB Books (Mastermind)	8	270
+N.B. व्याकरण 1	NB Books (Mastermind)	1	110
+N.B. व्याकरण 2	NB Books (Mastermind)	2	130
+N.B. व्याकरण 3	NB Books (Mastermind)	3	145
+N.B. व्याकरण 4	NB Books (Mastermind)	4	165
+N.B. व्याकरण 5	NB Books (Mastermind)	5	185
+N.B. व्याकरण 6	NB Books (Mastermind)	6	235
+N.B. व्याकरण 7	NB Books (Mastermind)	7	250
+N.B. व्याकरण 8	NB Books (Mastermind)	8	260
+N.B. English 1	NB Books (Mastermind)	1	180
+N.B. English 2	NB Books (Mastermind)	2	195
+N.B. English 3	NB Books (Mastermind)	3	215
+N.B. English 4	NB Books (Mastermind)	4	215
+N.B. English 5	NB Books (Mastermind)	5	230
+N.B. English 6	NB Books (Mastermind)	6	235
+N.B. English 7	NB Books (Mastermind)	7	250
+N.B. English 8	NB Books (Mastermind)	8	270
+N.B. Grammar 1	NB Books (Mastermind)	1	130
+N.B. Grammar 2	NB Books (Mastermind)	2	145
+N.B. Grammar 3	NB Books (Mastermind)	3	165
+N.B. Grammar 4	NB Books (Mastermind)	4	185
+N.B. Grammar 5	NB Books (Mastermind)	5	205
+N.B. Grammar 6	NB Books (Mastermind)	6	235
+N.B. Grammar 7	NB Books (Mastermind)	7	250
+N.B. Grammar 8	NB Books (Mastermind)	8	270
+N.B. Maths 1	NB Books (Mastermind)	1	185
+N.B. Maths 2	NB Books (Mastermind)	2	205
+N.B. Maths 3	NB Books (Mastermind)	3	220
+N.B. Maths 4	NB Books (Mastermind)	4	250
+N.B. Maths 5	NB Books (Mastermind)	5	290
+N.B. Maths 6	NB Books (Mastermind)	6	290
+N.B. Maths 7	NB Books (Mastermind)	7	340
+N.B. Maths 8	NB Books (Mastermind)	8	350
+N.B. Environmental Studies 1	NB Books (Mastermind)	1	145
+N.B. Environmental Studies 2	NB Books (Mastermind)	2	165
+N.B. Environmental Studies 3	NB Books (Mastermind)	3	185
+N.B. Environmental Studies 4	NB Books (Mastermind)	4	205
+N.B. Environmental Studies 5	NB Books (Mastermind)	5	220
+N.B. Computer 1	NB Books (Mastermind)	1	145
+N.B. Computer 2	NB Books (Mastermind)	2	165
+N.B. Computer 3	NB Books (Mastermind)	3	185
+N.B. Computer 4	NB Books (Mastermind)	4	205
+N.B. Computer 5	NB Books (Mastermind)	5	220
+N.B. Computer 6	NB Books (Mastermind)	6	235
+N.B. Computer 7	NB Books (Mastermind)	7	250
+N.B. Computer 8	NB Books (Mastermind)	8	270
+N.B. Gen. Know. & Moral With Yoga 1	NB Books (Mastermind)	1	165
+N.B. Gen. Know. & Moral With Yoga 2	NB Books (Mastermind)	2	180
+N.B. Gen. Know. & Moral With Yoga 3	NB Books (Mastermind)	3	205
+N.B. Gen. Know. & Moral With Yoga 4	NB Books (Mastermind)	4	210
+N.B. Gen. Know. & Moral With Yoga 5	NB Books (Mastermind)	5	220
+N.B. Gen. Know. & Moral With Yoga 6	NB Books (Mastermind)	6	225
+N.B. Gen. Know. & Moral With Yoga 7	NB Books (Mastermind)	7	235
+N.B. Gen. Know. & Moral With Yoga 8	NB Books (Mastermind)	8	250
+N.B. Upbringing Kit Nursery (9 Books)	NB Books (Mastermind)	Nursery	1695
+N.B. Upbringing Hindi Akshar Avm Balgeet Level 1	NB Books (Mastermind)	Nursery	345
+N.B. Upbringing Liter. Skills With Rhymes Level 1	NB Books (Mastermind)	Nursery	345
+N.B. Upbringing Numeracy Level 1	NB Books (Mastermind)	Nursery	285
+N.B. Upbringing General Awareness Level 1	NB Books (Mastermind)	Nursery	115
+N.B. Upbringing Picturacy Skills Level 1	NB Books (Mastermind)	Nursery	115
+N.B. Upbringing Workbook Akshar Lakhan Level 1	NB Books (Mastermind)	Nursery	155
+N.B. Upbringing Workbook Literacy Level 1	NB Books (Mastermind)	Nursery	155
+N.B. Upbringing Workbook Numeracy Level 1	NB Books (Mastermind)	Nursery	155
+N.B. Test Copy Nursery (Not For Separately)	NB Books (Mastermind)	Nursery	25
+N.B. Upbringing Kit L.K.G (10 Books)	NB Books (Mastermind)	LKG	1825
+N.B. Upbringing Hindi Shabd Balgeet Level 2	NB Books (Mastermind)	LKG	345
+N.B. Upbringing Liter. Skills With Rhymes Level 2	NB Books (Mastermind)	LKG	260
+N.B. Upbringing Numeracy Level 2	NB Books (Mastermind)	LKG	290
+N.B. Upbringing General Awareness Level 2	NB Books (Mastermind)	LKG	120
+N.B. Upbringing Phonics 1	NB Books (Mastermind)	LKG	205
+N.B. Upbringing Picturacy Skills Level 2	NB Books (Mastermind)	LKG	115
+N.B. Upbringing Workbook Shabd Lakhan Level 2	NB Books (Mastermind)	LKG	155
+N.B. Upbringing Workbook Literacy Level 2	NB Books (Mastermind)	LKG	155
+N.B. Upbringing Workbook Numeracy Level 2	NB Books (Mastermind)	LKG	155
+N.B. Test Copy L.K.G (Not For Separately)	NB Books (Mastermind)	LKG	25
+N.B. Upbringing Kit U.K.G (10 Books)	NB Books (Mastermind)	UKG	1920
+N.B. Upbringing Hindi Swar Avm Balgeet Level 3	NB Books (Mastermind)	UKG	345
+N.B. Upbringing Liter. Skills With Rhymes Level 3	NB Books (Mastermind)	UKG	260
+N.B. Upbringing Numeracy Level 3	NB Books (Mastermind)	UKG	310
+N.B. Upbringing General Awareness Level 3	NB Books (Mastermind)	UKG	180
+N.B. Upbringing Phonics 2	NB Books (Mastermind)	UKG	220
+N.B. Upbringing Picturacy Skills Level 3	NB Books (Mastermind)	UKG	115
+N.B. Upbringing Workbook Swar Lakhan Level 3	NB Books (Mastermind)	UKG	155
+N.B. Upbringing Workbook Literacy Level 3	NB Books (Mastermind)	UKG	155
+N.B. Upbringing Workbook Numeracy Level 3	NB Books (Mastermind)	UKG	155
+N.B. Test Copy U.K.G (Not For Separately)	NB Books (Mastermind)	UKG	25
+N.B. Rumble Tumble Kit Nursery (6 Books)	NB Books (Mastermind)	Nursery	845
+N.B. RT Akshar Avm Balgeet	NB Books (Mastermind)	Nursery	160
+N.B. RT Workbook Akshar Lakhan Level 1	NB Books (Mastermind)	Nursery	155
+N.B. RT Alphabet With Rhymes	NB Books (Mastermind)	Nursery	135
+N.B. RT Workbook Literacy Level 1	NB Books (Mastermind)	Nursery	155
+N.B. RT Workbook Numeracy Level 1	NB Books (Mastermind)	Nursery	155
+N.B. RT Drawing A	NB Books (Mastermind)	Nursery	85
+N.B. Rumble Tumble Kit L.K.G (7 Books)	NB Books (Mastermind)	LKG	965
+N.B. RT Shabd Avm Balgeet	NB Books (Mastermind)	LKG	135
+N.B. RT Workbook Shabd Lakhan Level 2	NB Books (Mastermind)	LKG	155
+N.B. RT English A With Rhymes	NB Books (Mastermind)	LKG	180
+N.B. RT Workbook Literacy Level 2	NB Books (Mastermind)	LKG	155
+N.B. RT Maths A	NB Books (Mastermind)	LKG	170
+N.B. RT Gen. Awareness	NB Books (Mastermind)	LKG	85
+N.B. RT Drawing B	NB Books (Mastermind)	LKG	85
+N.B. Rumble Tumble Kit U.K.G (7 Books)	NB Books (Mastermind)	UKG	1095
+N.B. RT Swar Avm Balgeet	NB Books (Mastermind)	UKG	175
+N.B. RT Workbook Swar Lakhan Level 3	NB Books (Mastermind)	UKG	155
+N.B. RT English B With Rhymes	NB Books (Mastermind)	UKG	195
+N.B. RT Workbook Literacy Level 3	NB Books (Mastermind)	UKG	155
+N.B. RT Maths B	NB Books (Mastermind)	UKG	230
+N.B. RT Environmental Studies 0	NB Books (Mastermind)	UKG	100
+N.B. RT Drawing C	NB Books (Mastermind)	UKG	85
+N.B. Test Book Nursery	NB Books (Mastermind)	Nursery	120
+N.B. Test Book LKG	NB Books (Mastermind)	LKG	120
+N.B. Test Book UKG	NB Books (Mastermind)	UKG	120
+Samajik Drishtikon-6	Ace - Raphael	6	305
+Samajik Drishtikon-7	Ace - Raphael	7	365
+Samajik Drishtikon-8	Ace - Raphael	8	395
+Hari-Bhari Duniya-1	Ace - Raphael	1	185
+Hari-Bhari Duniya-2	Ace - Raphael	2	200
+Hari-Bhari Duniya-3	Ace - Raphael	3	215
+Hari-Bhari Duniya-4	Ace - Raphael	4	230
+Hari-Bhari Duniya-5	Ace - Raphael	5	260
+Gyan Ki Duniya-1	Ace - Raphael	1	150
+Gyan Ki Duniya-2	Ace - Raphael	2	160
+Gyan Ki Duniya-3	Ace - Raphael	3	170
+Gyan Ki Duniya-4	Ace - Raphael	4	180
+Gyan Ki Duniya-5	Ace - Raphael	5	190
+Gyan Ki Duniya-6	Ace - Raphael	6	200
+Gyan Ki Duniya-7	Ace - Raphael	7	210
+Gyan Ki Duniya-8	Ace - Raphael	8	220
+Mouse (Computer Ki Yatra)-1	Ace - Raphael	1	135
+Mouse (Computer Ki Yatra)-2	Ace - Raphael	2	150
+Mouse (Computer Ki Yatra)-3	Ace - Raphael	3	165
+Mouse (Computer Ki Yatra)-4	Ace - Raphael	4	185
+Mouse (Computer Ki Yatra)-5	Ace - Raphael	5	195
+Mouse (Computer Ki Yatra)-6	Ace - Raphael	6	260
+Mouse (Computer Ki Yatra)-7	Ace - Raphael	7	275
+Mouse (Computer Ki Yatra)-8	Ace - Raphael	8	290
+Coco Premium Bag Nursery (8 Books)	Ace - Jophiel	Nursery	2100
+Coco Premium Bag L.K.G (9 Books)	Ace - Jophiel	LKG	2250
+Coco Premium Bag U.K.G (10 Books)	Ace - Jophiel	UKG	2400
+Apex (Coco Box)-1	Ace - Jophiel	1	2020
+Apex (Coco Box)-2	Ace - Jophiel	2	2245
+Apex (Coco Box)-3	Ace - Jophiel	3	2495
+Apex (Coco Box)-4	Ace - Jophiel	4	2680
+Apex (Coco Box)-5	Ace - Jophiel	5	2805
+Apex (Coco Box)-6	Ace - Jophiel	6	3080
+Apex (Coco Box)-7	Ace - Jophiel	7	3220
+Apex (Coco Box)-8	Ace - Jophiel	8	3345
+Aura (Coco Box)-1	Ace - Jophiel	1	1815
+Aura (Coco Box)-2	Ace - Jophiel	2	2000
+Aura (Coco Box)-3	Ace - Jophiel	3	2210
+Aura (Coco Box)-4	Ace - Jophiel	4	2375
+Aura (Coco Box)-5	Ace - Jophiel	5	2495
+वासंती हिन्दी पाठ्यपुस्तक-1	Ace - Jophiel	1	265
+वासंती हिन्दी पाठ्यपुस्तक-2	Ace - Jophiel	2	285
+वासंती हिन्दी पाठ्यपुस्तक-3	Ace - Jophiel	3	305
+वासंती हिन्दी पाठ्यपुस्तक-4	Ace - Jophiel	4	305
+वासंती हिन्दी पाठ्यपुस्तक-5	Ace - Jophiel	5	325
+वासंती हिन्दी पाठ्यपुस्तक-6	Ace - Jophiel	6	360
+वासंती हिन्दी पाठ्यपुस्तक-7	Ace - Jophiel	7	380
+वासंती हिन्दी पाठ्यपुस्तक-8	Ace - Jophiel	8	370
+सुबोध (हिन्दी व्याकरण)-1	Ace - Jophiel	1	200
+सुबोध (हिन्दी व्याकरण)-2	Ace - Jophiel	2	220
+सुबोध (हिन्दी व्याकरण)-3	Ace - Jophiel	3	240
+सुबोध (हिन्दी व्याकरण)-4	Ace - Jophiel	4	285
+सुबोध (हिन्दी व्याकरण)-5	Ace - Jophiel	5	305
+सुबोध (हिन्दी व्याकरण)-6	Ace - Jophiel	6	390
+सुबोध (हिन्दी व्याकरण)-7	Ace - Jophiel	7	420
+सुबोध (हिन्दी व्याकरण)-8	Ace - Jophiel	8	450
+Gateway of English-1	Ace - Jophiel	1	235
+Gateway of English-2	Ace - Jophiel	2	265
+Gateway of English-3	Ace - Jophiel	3	285
+Gateway of English-4	Ace - Jophiel	4	305
+Gateway of English-5	Ace - Jophiel	5	310
+Gateway of English-6	Ace - Jophiel	6	315
+Gateway of English-7	Ace - Jophiel	7	325
+Gateway of English-8	Ace - Jophiel	8	345
+Grammar Power-1	Ace - Jophiel	1	190
+Grammar Power-2	Ace - Jophiel	2	210
+Grammar Power-3	Ace - Jophiel	3	250
+Grammar Power-4	Ace - Jophiel	4	270
+Grammar Power-5	Ace - Jophiel	5	305
+Grammar Power-6	Ace - Jophiel	6	280
+Grammar Power-7	Ace - Jophiel	7	285
+Grammar Power-8	Ace - Jophiel	8	295
+Path To Discovery-1	Ace - Jophiel	1	235
+Path To Discovery-2	Ace - Jophiel	2	265
+Path To Discovery-3	Ace - Jophiel	3	285
+Path To Discovery-4	Ace - Jophiel	4	305
+Path To Discovery-5	Ace - Jophiel	5	310
+Path To Discovery-6	Ace - Jophiel	6	370
+Path To Discovery-7	Ace - Jophiel	7	395
+Path To Discovery-8	Ace - Jophiel	8	405
+Integrated Mathematics-1	Ace - Jophiel	1	320
+Integrated Mathematics-2	Ace - Jophiel	2	355
+Integrated Mathematics-3	Ace - Jophiel	3	405
+Integrated Mathematics-4	Ace - Jophiel	4	440
+Integrated Mathematics-5	Ace - Jophiel	5	435
+Integrated Mathematics-6	Ace - Jophiel	6	450
+Integrated Mathematics-7	Ace - Jophiel	7	455
+Integrated Mathematics-8	Ace - Jophiel	8	460
+Global Connections-1	Ace - Jophiel	1	235
+Global Connections-2	Ace - Jophiel	2	265
+Global Connections-3	Ace - Jophiel	3	305
+Global Connections-4	Ace - Jophiel	4	310
+Global Connections-5	Ace - Jophiel	5	325
+Global Connections-6	Ace - Jophiel	6	375
+Global Connections-7	Ace - Jophiel	7	405
+Global Connections-8	Ace - Jophiel	8	440
+Environment Around Us-1	Ace - Jophiel	1	265
+Environment Around Us-2	Ace - Jophiel	2	285
+Environment Around Us-3	Ace - Jophiel	3	305
+Environment Around Us-4	Ace - Jophiel	4	310
+Environment Around Us-5	Ace - Jophiel	5	325
+Knowledge Update-1	Ace - Jophiel	1	160
+Knowledge Update-2	Ace - Jophiel	2	180
+Knowledge Update-3	Ace - Jophiel	3	200
+Knowledge Update-4	Ace - Jophiel	4	220
+Knowledge Update-5	Ace - Jophiel	5	225
+Knowledge Update-6	Ace - Jophiel	6	230
+Knowledge Update-7	Ace - Jophiel	7	230
+Knowledge Update-8	Ace - Jophiel	8	235
+Modern Machine Computer-1	Ace - Jophiel	1	180
+Modern Machine Computer-2	Ace - Jophiel	2	200
+Modern Machine Computer-3	Ace - Jophiel	3	220
+Modern Machine Computer-4	Ace - Jophiel	4	240
+Modern Machine Computer-5	Ace - Jophiel	5	265
+Modern Machine Computer-6	Ace - Jophiel	6	310
+Modern Machine Computer-7	Ace - Jophiel	7	325
+Modern Machine Computer-8	Ace - Jophiel	8	345
+Wonder Writing-1	Ace - Jophiel	1	170
+Wonder Writing-2	Ace - Jophiel	2	170
+Wonder Writing-3	Ace - Jophiel	3	175
+Wonder Writing-4	Ace - Jophiel	4	175
+Wonder Writing-5	Ace - Jophiel	5	175
+आनंदी सुलेख-1	Ace - Jophiel	1	170
+आनंदी सुलेख-2	Ace - Jophiel	2	170
+आनंदी सुलेख-3	Ace - Jophiel	3	175
+आनंदी सुलेख-4	Ace - Jophiel	4	175
+आनंदी सुलेख-5	Ace - Jophiel	5	175
+Nemo Premium Box Pre-Nursery (6 Books)	Ace - Uriel	Pre-Nursery	800
+Nemo Premium Box Nursery (8 Books)	Ace - Uriel	Nursery	1950
+Nemo Premium Box L.K.G (9 Books)	Ace - Uriel	LKG	2200
+Nemo Premium Box U.K.G (10 Books)	Ace - Uriel	UKG	2250
+Nova (Combo Box)-1	Ace - Uriel	1	2390
+Nova (Combo Box)-2	Ace - Uriel	2	2680
+Nova (Combo Box)-3	Ace - Uriel	3	2935
+Nova (Combo Box)-4	Ace - Uriel	4	3180
+Nova (Combo Box)-5	Ace - Uriel	5	3350
+Nova (Combo Box)-6	Ace - Uriel	6	3750
+Nova (Combo Box)-7	Ace - Uriel	7	3940
+Nova (Combo Box)-8	Ace - Uriel	8	4140
+Zora (Combo Box)-1	Ace - Uriel	1	2145
+Zora (Combo Box)-2	Ace - Uriel	2	2405
+Zora (Combo Box)-3	Ace - Uriel	3	2670
+Zora (Combo Box)-4	Ace - Uriel	4	2910
+Zora (Combo Box)-5	Ace - Uriel	5	3055
+विद्यामृत हिन्दी पाठ्यपुस्तक-1	Ace - Uriel	1	290
+विद्यामृत हिन्दी पाठ्यपुस्तक-2	Ace - Uriel	2	310
+विद्यामृत हिन्दी पाठ्यपुस्तक-3	Ace - Uriel	3	340
+विद्यामृत हिन्दी पाठ्यपुस्तक-4	Ace - Uriel	4	350
+विद्यामृत हिन्दी पाठ्यपुस्तक-5	Ace - Uriel	5	375
+विद्यामृत हिन्दी पाठ्यपुस्तक-6	Ace - Uriel	6	425
+विद्यामृत हिन्दी पाठ्यपुस्तक-7	Ace - Uriel	7	435
+विद्यामृत हिन्दी पाठ्यपुस्तक-8	Ace - Uriel	8	445
+ज्ञान पंख-1	Ace - Uriel	1	225
+ज्ञान पंख-2	Ace - Uriel	2	250
+ज्ञान पंख-3	Ace - Uriel	3	290
+ज्ञान पंख-4	Ace - Uriel	4	340
+ज्ञान पंख-5	Ace - Uriel	5	370
+ज्ञान पंख-6	Ace - Uriel	6	480
+ज्ञान पंख-7	Ace - Uriel	7	515
+ज्ञान पंख-8	Ace - Uriel	8	550
+The English Trail-1	Ace - Uriel	1	270
+The English Trail-2	Ace - Uriel	2	290
+The English Trail-3	Ace - Uriel	3	310
+The English Trail-4	Ace - Uriel	4	340
+The English Trail-5	Ace - Uriel	5	350
+The English Trail-6	Ace - Uriel	6	360
+The English Trail-7	Ace - Uriel	7	370
+The English Trail-8	Ace - Uriel	8	390
+Grammar Wizard-1	Ace - Uriel	1	270
+Grammar Wizard-2	Ace - Uriel	2	340
+Grammar Wizard-3	Ace - Uriel	3	345
+Grammar Wizard-4	Ace - Uriel	4	370
+Grammar Wizard-5	Ace - Uriel	5	380
+Grammar Wizard-6	Ace - Uriel	6	415
+Grammar Wizard-7	Ace - Uriel	7	450
+Grammar Wizard-8	Ace - Uriel	8	465
+Science Compass-1	Ace - Uriel	1	265
+Science Compass-2	Ace - Uriel	2	295
+Science Compass-3	Ace - Uriel	3	315
+Science Compass-4	Ace - Uriel	4	335
+Science Compass-5	Ace - Uriel	5	350
+Science Compass-6	Ace - Uriel	6	425
+Science Compass-7	Ace - Uriel	7	445
+Science Compass-8	Ace - Uriel	8	460
+Maths 360°-1	Ace - Uriel	1	370
+Maths 360°-2	Ace - Uriel	2	405
+Maths 360°-3	Ace - Uriel	3	465
+Maths 360°-4	Ace - Uriel	4	500
+Maths 360°-5	Ace - Uriel	5	505
+Maths 360°-6	Ace - Uriel	6	510
+Maths 360°-7	Ace - Uriel	7	515
+Maths 360°-8	Ace - Uriel	8	525
+Path To Heritage-1	Ace - Uriel	1	270
+Path To Heritage-2	Ace - Uriel	2	290
+Path To Heritage-3	Ace - Uriel	3	340
+Path To Heritage-4	Ace - Uriel	4	350
+Path To Heritage-5	Ace - Uriel	5	375
+Path To Heritage-6	Ace - Uriel	6	460
+Path To Heritage-7	Ace - Uriel	7	500
+Path To Heritage-8	Ace - Uriel	8	535
+Journey Through Nature-1	Ace - Uriel	1	290
+Journey Through Nature-2	Ace - Uriel	2	310
+Journey Through Nature-3	Ace - Uriel	3	390
+Journey Through Nature-4	Ace - Uriel	4	415
+Journey Through Nature-5	Ace - Uriel	5	430
+Get Ready To Know More-1	Ace - Uriel	1	225
+Get Ready To Know More-2	Ace - Uriel	2	250
+Get Ready To Know More-3	Ace - Uriel	3	260
+Get Ready To Know More-4	Ace - Uriel	4	285
+Get Ready To Know More-5	Ace - Uriel	5	295
+Get Ready To Know More-6	Ace - Uriel	6	305
+Get Ready To Know More-7	Ace - Uriel	7	315
+Get Ready To Know More-8	Ace - Uriel	8	340
+AI-Powered Computing-1	Ace - Uriel	1	205
+AI-Powered Computing-2	Ace - Uriel	2	250
+AI-Powered Computing-3	Ace - Uriel	3	270
+AI-Powered Computing-4	Ace - Uriel	4	310
+AI-Powered Computing-5	Ace - Uriel	5	350
+AI-Powered Computing-6	Ace - Uriel	6	370
+AI-Powered Computing-7	Ace - Uriel	7	395
+AI-Powered Computing-8	Ace - Uriel	8	430
+संस्कृत सागर-1	Ace - Uriel	1	170
+संस्कृत सागर-2	Ace - Uriel	2	190
+संस्कृत सागर-3	Ace - Uriel	3	210
+संस्कृत सागर-4	Ace - Uriel	4	235
+संस्कृत सागर-5	Ace - Uriel	5	255
+संस्कृत सागर-6	Ace - Uriel	6	285
+संस्कृत सागर-7	Ace - Uriel	7	305
+संस्कृत सागर-8	Ace - Uriel	8	330
+Roots Of Wisdom-1	Ace - Uriel	1	165
+Roots Of Wisdom-2	Ace - Uriel	2	185
+Roots Of Wisdom-3	Ace - Uriel	3	210
+Roots Of Wisdom-4	Ace - Uriel	4	225
+Roots Of Wisdom-5	Ace - Uriel	5	230
+Roots Of Wisdom-6	Ace - Uriel	6	235
+Roots Of Wisdom-7	Ace - Uriel	7	240
+Roots Of Wisdom-8	Ace - Uriel	8	250
+Doodle Diary-1	Ace - Uriel	1	210
+Doodle Diary-2	Ace - Uriel	2	220
+Doodle Diary-3	Ace - Uriel	3	230
+Doodle Diary-4	Ace - Uriel	4	240
+Doodle Diary-5	Ace - Uriel	5	250
+Doodle Diary-6	Ace - Uriel	6	305
+Doodle Diary-7	Ace - Uriel	7	335
+Doodle Diary-8	Ace - Uriel	8	365
+Hands on Maths-6	Ace - Uriel	6	335
+Hands on Maths-7	Ace - Uriel	7	360
+Hands on Maths-8	Ace - Uriel	8	370
+Discovery Lab Manual-6	Ace - Uriel	6	335
+Discovery Lab Manual-7	Ace - Uriel	7	350
+Discovery Lab Manual-8	Ace - Uriel	8	365
+English Writing-1	Ace - Uriel	1	210
+English Writing-2	Ace - Uriel	2	215
+English Writing-3	Ace - Uriel	3	220
+English Writing-4	Ace - Uriel	4	230
+English Writing-5	Ace - Uriel	5	235
+कलिका हिन्दी सुलेख माला-1	Ace - Uriel	1	210
+कलिका हिन्दी सुलेख माला-2	Ace - Uriel	2	215
+कलिका हिन्दी सुलेख माला-3	Ace - Uriel	3	220
+कलिका हिन्दी सुलेख माला-4	Ace - Uriel	4	230
+कलिका हिन्दी सुलेख माला-5	Ace - Uriel	5	235
+School Diary	Ace - ACE Publication		40
+Imported Bag Nursery (8 Books)	Ace - ACE Publication	Nursery	2140
+Imported Bag L.K.G (9 Books)	Ace - ACE Publication	LKG	2245
+Imported Bag U.K.G (10 Books)	Ace - ACE Publication	UKG	2355
+Hello Kids Pre-Nursery (5 Books)	Ace - ACE Publication	Pre-Nursery	700
+Hello Kids Nursery (5 Books)	Ace - ACE Publication	Nursery	1075
+Hello Kids LKG (5 Books)	Ace - ACE Publication	LKG	1100
+Hello Kids UKG (5 Books)	Ace - ACE Publication	UKG	1150
+Sanskrit Deepika-1	Ace - ACE Publication	5	255
+Sanskrit Deepika-2	Ace - ACE Publication	6	260
+Sanskrit Deepika-3	Ace - ACE Publication	7	280
+Sanskrit Deepika-4	Ace - ACE Publication	8	295
+Saral Hindi-1	Ace - ACE Publication	1	155
+Saral Hindi-2	Ace - ACE Publication	2	170
+Saral Hindi-3	Ace - ACE Publication	3	175
+Saral Hindi-4	Ace - ACE Publication	4	190
+Saral Hindi-5	Ace - ACE Publication	5	195
+Sunbeam-1-1	Ace - ACE Publication	1	515
+Sunbeam-1-2	Ace - ACE Publication	1	515
+Sunbeam-2-1	Ace - ACE Publication	2	570
+Sunbeam-2-2	Ace - ACE Publication	2	570
+Sunbeam-3-1	Ace - ACE Publication	3	705
+Sunbeam-3-2	Ace - ACE Publication	3	705
+Sunbeam-4-1	Ace - ACE Publication	4	860
+Sunbeam-4-2	Ace - ACE Publication	4	860
+Sunbeam-5-1	Ace - ACE Publication	5	910
+Sunbeam-5-2	Ace - ACE Publication	5	910
+Paramount-1-1	Ace - ACE Publication	1	415
+Paramount-1-2	Ace - ACE Publication	1	415
+Paramount-2-1	Ace - ACE Publication	2	500
+Paramount-2-2	Ace - ACE Publication	2	500
+Paramount-3-1	Ace - ACE Publication	3	620
+Paramount-3-2	Ace - ACE Publication	3	620
+Paramount-4-1	Ace - ACE Publication	4	775
+Paramount-4-2	Ace - ACE Publication	4	775
+Paramount-5-1	Ace - ACE Publication	5	825
+Paramount-5-2	Ace - ACE Publication	5	825
+Sarangi-1	Ace - ACE Publication	1	200
+Sarangi-2	Ace - ACE Publication	2	205
+Veena-3	Ace - ACE Publication	3	220
+Veena-4	Ace - ACE Publication	4	230
+Veena-5	Ace - ACE Publication	5	235
+Malhar-6	Ace - ACE Publication	6	225
+Malhar-7	Ace - ACE Publication	7	225
+Malhar-8	Ace - ACE Publication	8	225
+Mridang-1	Ace - ACE Publication	1	200
+Mridang-2	Ace - ACE Publication	2	205
+Santoor-3	Ace - ACE Publication	3	215
+Santoor-4	Ace - ACE Publication	4	220
+Santoor-5	Ace - ACE Publication	5	230
+Poorvi-6	Ace - ACE Publication	6	200
+Poorvi-7	Ace - ACE Publication	7	215
+Poorvi-8	Ace - ACE Publication	8	225
+Joyful Mathematics-1	Ace - ACE Publication	1	230
+Joyful Mathematics-2	Ace - ACE Publication	2	235
+Maths Mela-3	Ace - ACE Publication	3	245
+Maths Mela-4	Ace - ACE Publication	4	250
+Maths Mela-5	Ace - ACE Publication	5	250
+Ganita Prakash-6	Ace - ACE Publication	6	225
+Ganita Prakash-7	Ace - ACE Publication	7	225
+Ganita Prakash-8	Ace - ACE Publication	8	225
+Our Wondrous World-3	Ace - ACE Publication	3	215
+Our Wondrous World-4	Ace - ACE Publication	4	220
+Our Wondrous World-5	Ace - ACE Publication	5	220
+Curiosity-6	Ace - ACE Publication	6	165
+Curiosity-7	Ace - ACE Publication	7	175
+Curiosity-8	Ace - ACE Publication	8	175
+Exploring Society India and Beyond-6	Ace - ACE Publication	6	185
+Exploring Society India and Beyond-7	Ace - ACE Publication	7	185
+Exploring Society India and Beyond-8	Ace - ACE Publication	8	185
+Deepakam-6	Ace - ACE Publication	6	165
+Deepakam-7	Ace - ACE Publication	7	165
+Deepakam-8	Ace - ACE Publication	8	165
+All in One Nur. (2 Books)	Ace - ACE Publication	Nursery	650
+All in One LKG (2 Books)	Ace - ACE Publication	LKG	720
+All in One UKG (2 Books)	Ace - ACE Publication	UKG	770
+All in One Reading HopsCotch-A	Ace - ACE Publication	A	330
+All in One Reading HopsCotch-B	Ace - ACE Publication	B	380
+All in One Reading HopsCotch-C	Ace - ACE Publication	C	415
+All in One Writing HopsCotch-A	Ace - ACE Publication	A	320
+All in One Writing HopsCotch-B	Ace - ACE Publication	B	340
+All in One Writing HopsCotch-C	Ace - ACE Publication	C	355
+My First Fantastic Reading-A	Ace - ACE Publication	A	250
+My First Fantastic Reading-B	Ace - ACE Publication	B	300
+My First Fantastic Reading-C	Ace - ACE Publication	C	300
+My First Fantastic Writing-A	Ace - ACE Publication	A	220
+My First Fantastic Writing-B	Ace - ACE Publication	B	250
+My First Fantastic Writing-C	Ace - ACE Publication	C	270
+Mannat-E-Urdu Reading-A	Ace - ACE Publication	A	100
+Mannat-E-Urdu Reading-B	Ace - ACE Publication	B	110
+Mannat-E-Urdu Reading-C	Ace - ACE Publication	C	115
+Urdu Khushkati Writing-A	Ace - ACE Publication	A	100
+Urdu Khushkati Writing-B	Ace - ACE Publication	B	110
+Urdu Khushkati Writing-C	Ace - ACE Publication	C	115
+Creations Drawing with Craft-A	Ace - ACE Publication	A	255
+Creations Drawing with Craft-B	Ace - ACE Publication	B	265
+Creations Drawing with Craft-C	Ace - ACE Publication	C	275
+Composite Mathematics-A	Ace - ACE Publication	A	205
+Composite Mathematics-B	Ace - ACE Publication	B	235
+Composite Mathematics-C	Ace - ACE Publication	C	270
+Walk And Talk-1	Ace - ACE Publication	1	140
+Walk And Talk-2	Ace - ACE Publication	2	145
+Walk And Talk-3	Ace - ACE Publication	3	150
+Walk And Talk-4	Ace - ACE Publication	4	155
+Walk And Talk-5	Ace - ACE Publication	5	165
+Walk And Talk-6	Ace - ACE Publication	6	170
+Walk And Talk-7	Ace - ACE Publication	7	175
+Walk And Talk-8	Ace - ACE Publication	8	180
+Mannat-E-Urdu-1	Ace - ACE Publication	1	145
+Mannat-E-Urdu-2	Ace - ACE Publication	2	160
+Mannat-E-Urdu-3	Ace - ACE Publication	3	180
+Mannat-E-Urdu-4	Ace - ACE Publication	4	190
+Mannat-E-Urdu-5	Ace - ACE Publication	5	195
+Urdu Khushkati-1	Ace - ACE Publication	1	120
+Urdu Khushkati-2	Ace - ACE Publication	2	120
+Urdu Khushkati-3	Ace - ACE Publication	3	125
+Urdu Khushkati-4	Ace - ACE Publication	4	125
+Urdu Khushkati-5	Ace - ACE Publication	5	125
+Creations-1	Ace - ACE Publication	1	290
+Creations-2	Ace - ACE Publication	2	300
+Creations-3	Ace - ACE Publication	3	310
+Creations-4	Ace - ACE Publication	4	320
+Creations-5	Ace - ACE Publication	5	330
+Creations-6	Ace - ACE Publication	6	380
+Creations-7	Ace - ACE Publication	7	410
+Creations-8	Ace - ACE Publication	8	440
+Common Math-Nursery	Ace - ACE Publication	Nursery	150
+Common Math-LKG	Ace - ACE Publication	LKG	160
+Common Math-UKG	Ace - ACE Publication	UKG	175
+Common Math-1	Ace - ACE Publication	1	290
+Common Math-2	Ace - ACE Publication	2	350
+Common Math-3	Ace - ACE Publication	3	390
+Common Math-4	Ace - ACE Publication	4	410
+Common Math-5	Ace - ACE Publication	5	420
+Think & Solve-1	Ace - ACE Publication	1	350
+Think & Solve-2	Ace - ACE Publication	2	355
+Think & Solve-3	Ace - ACE Publication	3	415
+Think & Solve-4	Ace - ACE Publication	4	465
+Think & Solve-5	Ace - ACE Publication	5	490
+Voc. Yoga & Phy. Edu.-1	Ace - ACE Publication	1	165
+Voc. Yoga & Phy. Edu.-2	Ace - ACE Publication	2	180
+Voc. Yoga & Phy. Edu.-3	Ace - ACE Publication	3	185
+Voc. Yoga & Phy. Edu.-4	Ace - ACE Publication	4	200
+Voc. Yoga & Phy. Edu.-5	Ace - ACE Publication	5	220
+Voc. Yoga & Phy. Edu.-6	Ace - ACE Publication	6	225
+Voc. Yoga & Phy. Edu.-7	Ace - ACE Publication	7	240
+Voc. Yoga & Phy. Edu.-8	Ace - ACE Publication	8	250
+Kids Work Station (Akshar Sulekh)	Ace - ACE Publication	Nursery	220
+Kids Work Station (Capital Writing)	Ace - ACE Publication	Nursery	220
+Kids Work Station (Number Book 1-100)	Ace - ACE Publication	Nursery	220
+Kids Work Station (Shabd Sulekh)	Ace - ACE Publication	LKG	230
+Kids Work Station (Small Writing)	Ace - ACE Publication	LKG	230
+Kids Work Station (Mathematics-A)	Ace - ACE Publication	LKG	230
+Kids Work Station (Swar Sulekh)	Ace - ACE Publication	UKG	235
+Kids Work Station (Word Maker)	Ace - ACE Publication	UKG	235
+Kids Work Station (Mathematics-B)	Ace - ACE Publication	UKG	235`.split('\n').map(l=>{ const c=l.split('\t'); return {title:c[0],publisher:c[1],cls:c[2],mrp:+c[3]}; });
+function PUBS(){ const m={}; CATALOG.forEach(b=>m[b.publisher]=(m[b.publisher]||0)+1); return Object.entries(m); }
+function loadList(pub){
+  const rows = CATALOG.filter(b=>!pub || b.publisher===pub);
+  const have = new Set(db.books.map(bookKey)); const n = rows.filter(b=>!have.has(bookKey(b))).length;
+  if (!n) return alert('These books are already in your list.');
+  if (!confirm('Add '+n+' books'+(pub?' of '+pub:' from all 9 price lists')+'? Rates of books you already have will be updated.')) return;
+  let added=0, updated=0;
+  rows.forEach(r=>{
+    const old = db.books.find(b=>bookKey(b)===bookKey(r));
+    if (old){ old.mrp=r.mrp; updated++; }
+    else { db.books.push({id:uid(),title:r.title,publisher:r.publisher,cls:r.cls,mrp:r.mrp,opening:0,gst:0,hsn:'4901'}); added++; }
+  });
+  save(); render(); toast(added+' books added, '+updated+' updated');
+}
+function bulkBooks(){
+  const rows = $('#bulk').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  let added=0, updated=0;
+  rows.forEach(r=>{
+    const c = (r.includes('\t') ? r.split('\t') : r.split(',')).map(x=>x.trim());
+    if (!c[0] || /^book/i.test(c[0]) && /publisher/i.test(c[1]||'')) return; // skip header row
+    // a rate such as 1,200 gets split by the comma: join the pieces again
+    const tabbed = r.includes('\t');
+    const rec = {title:c[0],publisher:c[1]||'',cls:c[2]||'',mrp:num((tabbed ? c[3]||'' : c.slice(3).join('')).replace(/[₹,\s]/g,''))};
+    const open = tabbed && c[4] ? num(c[4].replace(/,/g,'')) : null;
+    const old = db.books.find(b=>bookKey(b)===bookKey(rec));
+    if (old){ if (rec.mrp) old.mrp=rec.mrp; if (open!=null) old.opening=open; updated++; }
+    else { db.books.push({id:uid(),...rec,opening:open||0,gst:0,hsn:'4901'}); added++; }
+  });
+  save(); render(); toast(added+' books added, '+updated+' updated');
+}
+
+/* ---------- SETTINGS ---------- */
+function vSettings(){
+  const s=db.settings;
+  const f=(id,label,type='text')=>`<label>${label}<input id="g_${id}" type="${type}" value="${esc(s[id])}"></label>`;
+  return `<div class="card"><h2>Shop details (printed on every bill)</h2>
+    <div class="grid">${f('shop','Shop name')}${f('phone','Phone')}${f('email','Email')}${f('gstin','GST number (leave empty if none)')}${f('upi','UPI ID')}</div>
+    <label>Address<textarea id="g_address">${esc(s.address)}</textarea></label>
+    <label>Bank details (for schools paying by bank)<textarea id="g_bank" placeholder="Bank name, A/c no, IFSC">${esc(s.bank)}</textarea></label>
+    <label>Terms printed at bottom of bill<textarea id="g_terms">${esc(s.terms)}</textarea></label>
+    <div class="row" style="margin-bottom:14px"><label class="btn sec" style="margin:0;color:var(--ink)">Add logo for letterhead<input type="file" accept="image/*" style="display:none" onchange="App.setLogo(this.files[0])"></label>
+    ${s.logo?`<img src="${esc(s.logo)}" alt="logo" style="height:44px"><button class="btn sec sm" onclick="App.setLogo(null)">Remove</button>`:'<span class="muted">No logo yet – initials are printed instead.</span>'}</div>
+    <h3>Numbering</h3>
+    <div class="grid">${f('billPrefix','Bill number starts with')}<label>Next bill number<input id="q_bill" type="number" value="${db.seq.bill}"></label>
+    ${f('retPrefix','Return note starts with')}${f('rcptPrefix','Receipt starts with')}</div>
+    <button class="btn" onclick="App.saveSettings()">Save settings</button></div>
+    <div class="card"><h2>Data folder</h2>
+    ${!canFolder()?'<p class="muted">Open the app in Chrome or Edge to use a fixed folder.</p>':`
+    <p>${folderState==='ready'?'Saving in the folder <b>'+esc(folder.name)+'</b>.':folderState==='ask'?'The folder <b>'+esc(folder.name)+'</b> needs your permission.':'No folder chosen yet.'}</p>
+    <p class="muted">Inside it: <b>documents</b> (a copy of every document, by type and month), <b>excel</b> (registers kept up to date), <b>backups</b> (one file per day) and <b>data.json</b>. Choose a folder inside Google Drive to have a copy online too.</p>
+    <div class="row">${folderState==='ask'?'<button class="btn" onclick="App.reconnectFolder()">Allow</button>':''}<button class="btn ${folderState==='none'?'':'sec'}" onclick="App.chooseFolder()">${folderState==='none'?'Choose folder':'Change folder'}</button></div>`}</div>
+    <div class="card"><h2>Backup</h2>
+    <p>All data is kept inside this browser on this computer. A backup file is also saved by itself into the <b>Downloads</b> folder while you work. Once a week, copy the newest file to a pen drive or Google Drive.</p>
+    <label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" style="width:auto;margin:0" ${s.autoBackup?'checked':''} onchange="App.setAuto(this.checked)"> Save a backup automatically (recommended)</label>
+    <p class="muted">Last backup: ${db.lastBackup?new Date(db.lastBackup).toLocaleString('en-IN'):'never'}</p>
+    <div class="row"><button class="btn" onclick="App.backup()">Download backup</button>
+    <label class="btn sec" style="margin:0;color:var(--ink)">Restore from backup<input type="file" accept=".json" style="display:none" onchange="App.restore(this.files[0])"></label>
+    <span class="spacer"></span><button class="btn bad" onclick="App.wipe()">Delete all data</button></div></div>`;
+}
+function saveSettings(){
+  ['shop','phone','email','gstin','upi','address','bank','terms','billPrefix','retPrefix','rcptPrefix'].forEach(k=>db.settings[k]=$('#g_'+k).value.trim());
+  db.settings.gstin = db.settings.gstin.toUpperCase();
+  db.seq.bill = Math.max(1, Math.floor(num($('#q_bill').value))||1);
+  if (draft && !draft.id) draft = null;
+  save(); render(); toast('Settings saved');
+}
+function backup(auto){
+  db.lastBackup = new Date().toISOString(); store();
+  const t = new Date(), hm = String(t.getHours()).padStart(2,'0')+String(t.getMinutes()).padStart(2,'0');
+  download('billing-backup-'+today()+'-'+hm+'.json', JSON.stringify(db,null,1), 'application/json');
+  if (!auto || view==='dash' || view==='settings') render();
+  toast(auto ? 'Automatic backup saved in Downloads' : 'Backup saved in Downloads');
+}
+/* saves a backup file by itself: when something changed, and the last one is from another day or over 3 hours old */
+function autoBackup(){
+  if (folderState==='ready'){ writeFolder(); return; }
+  if (!db.settings.autoBackup) return;
+  if (!(db.changedAt && db.changedAt > (db.lastBackup||''))) return;
+  const last = db.lastBackup ? new Date(db.lastBackup) : null;
+  if (last && last.toDateString()===new Date().toDateString() && Date.now()-last.getTime() < 3*3600e3) return;
+  if (!(db.schools.length || db.books.length || db.bills.length || db.docs.length)) return;
+  backup(true);
+}
+function restore(file){
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try{
+      const d = JSON.parse(r.result);
+      if (!Array.isArray(d.bills) || !Array.isArray(d.schools)) throw 0;
+      if (!confirm(`This backup has ${d.schools.length} schools and ${d.bills.length} bills. It will REPLACE everything on this computer. Continue?`)) return;
+      localStorage.setItem(KEY, JSON.stringify(d)); db = load(); draft=null; ret=null; go('dash'); toast('Backup restored');
+    }catch(e){ alert('This file is not a valid backup.'); }
+  };
+  r.readAsText(file);
+}
+
+/* ---------- THE DATA FOLDER ----------
+   data.json                          latest copy, rewritten after every change
+   backups/2027-01/billing-DATE.json  one file per day
+   excel/                             Excel exports                              */
+const canFolder = () => !!window.showDirectoryPicker;
+let folder = null, folderState = 'none';     // none | ready | ask
+function idb(mode, fn){
+  return new Promise((ok,no)=>{
+    const o = indexedDB.open('anandBilling',1);
+    o.onupgradeneeded = ()=>o.result.createObjectStore('kv');
+    o.onerror = ()=>no(o.error);
+    o.onsuccess = ()=>{ const tx=o.result.transaction('kv',mode), rq=fn(tx.objectStore('kv')); tx.oncomplete=()=>{ o.result.close(); ok(rq.result); }; tx.onerror=()=>no(tx.error); };
+  });
+}
+const hasData = d => !!((d.schools||[]).length || (d.books||[]).length || (d.bills||[]).length || (d.docs||[]).length || (d.publishers||[]).length);
+async function writeFile(path, text){
+  const parts = path.split('/'), name = parts.pop();
+  let dir = folder;
+  for (const p of parts) dir = await dir.getDirectoryHandle(p,{create:true});
+  const w = await (await dir.getFileHandle(name,{create:true})).createWritable();
+  await w.write(text); await w.close();
+}
+async function readLatest(){
+  try{ const d = JSON.parse(await (await (await folder.getFileHandle('data.json')).getFile()).text()); return Array.isArray(d.bills) ? d : null; }
+  catch(e){ return null; }
+}
+let writing = Promise.resolve();
+function writeFolder(){
+  writing = writing.then(async()=>{
+    if (folderState!=='ready' || !hasData(db)) return false;   // an empty app never overwrites the folder
+    try{
+      const at = new Date().toISOString(), text = JSON.stringify({...db,lastBackup:at},null,1);
+      await writeFile('data.json', text);
+      await writeFile('backups/'+today().slice(0,7)+'/billing-'+today()+'.json', text);
+      await fileEverything();
+      db.lastBackup = at; store(); return true;
+    }catch(e){ folderState='ask'; render(); toast('Could not save in the data folder'); return false; }
+  });
+  return writing;
+}
+/* ---------- PDF ----------
+   The same page that is printed is drawn as a picture on A4 sheets and wrapped in a PDF,
+   so Hindi names and the rupee sign come out right and nothing has to be installed.   */
+const A4 = {w:794, h:1123, m:38, s:2};        // screen pixels for one A4 sheet
+function loadImage(src){
+  return new Promise((ok,no)=>{ const i=new Image(); i.onload=()=>ok(i); i.onerror=()=>no(new Error('could not draw page')); i.src=src; });
+}
+function newSheet(){
+  const c=document.createElement('canvas'); c.width=A4.w*A4.s; c.height=A4.h*A4.s;
+  const g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,c.width,c.height); return c;
+}
+async function drawSheets(body){
+  const width = A4.w-2*A4.m, room = (A4.h-2*A4.m)*A4.s;
+  const box=document.createElement('div');
+  box.style.cssText='position:fixed;left:-10000px;top:0;width:'+width+'px;font:15px/1.5 Segoe UI,system-ui,sans-serif;color:#000;background:#fff';
+  box.innerHTML='<div class="inv">'+body+'</div>';
+  document.body.appendChild(box);
+  let xml, tall;
+  try{
+    await Promise.all([...box.querySelectorAll('img')].map(i=>i.decode().catch(()=>{})));
+    // a generous height: the picture can come out a little taller than the screen says
+    tall = Math.ceil(box.getBoundingClientRect().height*1.25)+100;
+    box.style.position='static'; box.style.left='0';
+    xml = new XMLSerializer().serializeToString(box);
+  } finally { box.remove(); }
+  const css = document.querySelector('style').textContent.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width*A4.s}" height="${tall*A4.s}" viewBox="0 0 ${width} ${tall}"><foreignObject x="0" y="0" width="${width}" height="${tall}"><div xmlns="http://www.w3.org/1999/xhtml"><style>${css}</style>${xml}</div></foreignObject></svg>`;
+  const img = await loadImage('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg));
+  const all=document.createElement('canvas'); all.width=width*A4.s; all.height=tall*A4.s;
+  const g=all.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,all.width,all.height); g.drawImage(img,0,0);
+  // look at the picture itself to find where it ends and where a sheet may be cut
+  const px=g.getImageData(0,0,all.width,all.height).data, lines=[], blanks=[]; let end=0;
+  for (let y=0; y<all.height; y++){
+    let ink=0, dark=0, n=0;
+    for (let x=0; x<all.width; x+=3){ const v=px[(y*all.width+x)*4]; n++; if (v<250) ink++; if (v<150) dark++; }
+    if (ink) end=y+1; else blanks.push(y);
+    if (dark>n*0.9) lines.push(y+1);          // a table line right across the page
+  }
+  const sheets=[];
+  for (let y=0; y<end; ){
+    let cut=end;
+    if (end-y > room){
+      const fit = a => a.filter(c=>c>y+room/2 && c<=y+room).pop();
+      cut = fit(lines) || fit(blanks) || y+room;
+    }
+    const c=newSheet();
+    c.getContext('2d').drawImage(all, 0,y,all.width,cut-y, A4.m*A4.s,A4.m*A4.s,all.width,cut-y);
+    sheets.push(c); y=cut;
+  }
+  return sheets;
+}
+function sheetsToPdf(sheets){
+  const enc = new TextEncoder(), parts=[], at=[]; let len=0;
+  const put = x => { const b = typeof x==='string' ? enc.encode(x) : x; parts.push(b); len+=b.length; };
+  const obj = (n,...body) => { at[n]=len; put(n+' 0 obj\n'); body.forEach(put); put('\nendobj\n'); };
+  put('%PDF-1.4\n%\u00e2\u00e3\u00cf\u00d3\n');
+  obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+  obj(2,'<< /Type /Pages /Count '+sheets.length+' /Kids ['+sheets.map((_,i)=>(3+i*3)+' 0 R').join(' ')+'] >>');
+  sheets.forEach((c,i)=>{
+    const n=3+i*3, bin=atob(c.toDataURL('image/jpeg',0.92).split(',')[1]), jpg=Uint8Array.from(bin,ch=>ch.charCodeAt(0));
+    const draw='q 595.28 0 0 841.89 0 0 cm /P Do Q';
+    obj(n,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents '+(n+1)+' 0 R /Resources << /XObject << /P '+(n+2)+' 0 R >> >> >>');
+    obj(n+1,'<< /Length '+draw.length+' >>\nstream\n'+draw+'\nendstream');
+    obj(n+2,'<< /Type /XObject /Subtype /Image /Width '+c.width+' /Height '+c.height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpg.length+' >>\nstream\n',jpg,'\nendstream');
+  });
+  const count=3+sheets.length*3, xref=len;
+  put('xref\n0 '+count+'\n0000000000 65535 f \n');
+  for (let n=1;n<count;n++) put(String(at[n]).padStart(10,'0')+' 00000 n \n');
+  put('trailer\n<< /Size '+count+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF');
+  const out=new Uint8Array(len); let p=0; parts.forEach(b=>{ out.set(b,p); p+=b.length; }); return out;
+}
+/* reads back the page pictures of a PDF made above, to stamp a cancelled one */
+async function pdfPictures(bytes){
+  let text=''; for (let i=0;i<bytes.length;i+=8192) text+=String.fromCharCode.apply(null,bytes.subarray(i,i+8192));
+  const re=/\/DCTDecode \/Length (\d+) >>\nstream\n/g, out=[]; let m;
+  while ((m=re.exec(text))){
+    const from=m.index+m[0].length;
+    out.push(await loadImage('data:image/jpeg;base64,'+btoa(text.slice(from,from+Number(m[1])))));
+  }
+  return out;
+}
+async function savePdf(fn,id,name){
+  try{
+    toast('Making PDF…');
+    download(safeName(name)+'.pdf', sheetsToPdf(await drawSheets(pageOf(fn,id))), 'application/pdf');
+    toast('PDF saved in Downloads');
+  }catch(e){ alert('Could not make the PDF. Use Print and choose "Save as PDF".'); }
+}
+
+/* ---------- FILING: a copy of every document, like an accountant keeps them ----------
+   documents/<type>/<year-month>/<number> - <name>.html                             */
+function pageOf(fn,id){
+  capture=''; try{ fn(id); return capture; } finally{ capture=null; }
+}
+const safeName = t => String(t||'').replace(/[\\/:*?"<>|\x00-\x1f]/g,'-').replace(/[. ]+$/,'').trim().slice(0,70) || 'no-name';
+function filingList(){
+  const out=[], add=(rec,dir,no,who,person,fn)=>out.push({id:rec.id, path:['documents',dir,String(rec.date).slice(0,7),safeName(no+' - '+who)+'.pdf'].join('/'), sig:JSON.stringify(['pdf',rec,person,db.settings]), fn});
+  [...db.docs,...db.bills].forEach(d=>{ const t=typeOf(d), who=party(t,partyId(d)); add(d, TYPES[t].n+' '+TYPES[t].name, d.no, who.name, who, printBill); });
+  db.returns.forEach(r=>add(r,'Credit Notes',r.no,school(r.schoolId).name,school(r.schoolId),printReturn));
+  db.pubret.forEach(r=>add(r,'Debit Notes',r.no,publisher(r.publisherId).name,publisher(r.publisherId),printPret));
+  db.payments.forEach(r=>add(r,'Receipts',r.no,school(r.schoolId).name,school(r.schoolId),printReceipt));
+  return out;
+}
+async function dirOf(path){
+  const parts=path.split('/'), name=parts.pop(); let dir=folder;
+  for (const p of parts) dir = await dir.getDirectoryHandle(p);
+  return [dir,name];
+}
+async function removeFile(path){ try{ const [dir,name]=await dirOf(path); await dir.removeEntry(name); }catch(e){} }
+/* a deleted document is kept, marked CANCELLED */
+async function cancelFile(path){
+  try{
+    const [dir,name]=await dirOf(path);
+    const bytes = new Uint8Array(await (await (await dir.getFileHandle(name)).getFile()).arrayBuffer());
+    const sheets = (await pdfPictures(bytes)).map(img=>{
+      const c=newSheet(), g=c.getContext('2d'); g.drawImage(img,0,0,c.width,c.height);
+      g.translate(c.width/2,c.height/2); g.rotate(-Math.PI/5);
+      g.font='bold '+(95*A4.s)+'px Arial'; g.textAlign='center'; g.fillStyle='rgba(180,35,24,.45)'; g.fillText('CANCELLED',0,0);
+      return c;
+    });
+    if (!sheets.length) return;       // not one of ours: leave it alone
+    await writeFile(path.replace(/\.pdf$/,' (CANCELLED).pdf'), sheetsToPdf(sheets));
+    await dir.removeEntry(name);
+  }catch(e){}
+}
+const REGISTERS = {sales:'Sales register', salesitems:'Sales book by book', purchases:'Purchase register', schoolret:'Returns from schools', pubret:'Returns to publishers', received:'Money received', paid:'Money paid', dues:'Schools pending', owe:'Publishers to pay', stock:'Stock'};
+async function fileEverything(){
+  db.filed = db.filed || {};
+  const list = filingList(), now = new Set(list.map(x=>x.id));
+  let missed = 0;
+  for (const x of list){
+    const old = db.filed[x.id];
+    if (old && old.sig===x.sig && old.path===x.path) continue;
+    try{
+      await writeFile(x.path, sheetsToPdf(await drawSheets(pageOf(x.fn,x.id))));
+      if (old && old.path!==x.path) await removeFile(old.path);
+      db.filed[x.id] = {path:x.path, sig:x.sig};
+    }catch(e){ missed++; }
+  }
+  for (const id of Object.keys(db.filed)) if (!now.has(id)){ await cancelFile(db.filed[id].path); delete db.filed[id]; }
+  const keep = exp; exp = {from:'',to:''};
+  const sheets = Object.entries(REGISTERS).map(([k,name])=>[name,'\ufeff'+toCsv(exportData(k))]);
+  exp = keep;
+  for (const [name,text] of sheets){ try{ await writeFile('excel/registers/'+name+'.csv', text); }catch(e){ missed++; } }
+  if (missed) toast('Some files could not be saved. Close them in Excel if open.');
+}
+
+/* when a folder is connected: offer to load what is already in it, before writing anything */
+async function useFolder(fresh){
+  folderState = 'ready';
+  const d = await readLatest();
+  if (d && hasData(d) && (!hasData(db) || (d.changedAt||'') > (db.changedAt||''))){
+    if (confirm('This folder has saved data ('+d.bills.length+' invoices, '+d.schools.length+' schools) that is newer than what is on screen. Load it?')){
+      localStorage.setItem(KEY, JSON.stringify(d)); db=load(); draft=null; ret=null;
+    } else if (!confirm('Replace the data in the folder with what is on screen? The old daily backups are kept.')){
+      folder=null; folderState='none'; await idb('readwrite',o=>o.delete('folder')); render(); return;
+    }
+  }
+  if (fresh) db.filed = {};
+  await writeFolder(); render();
+}
+async function chooseFolder(){
+  if (!canFolder()) return alert('This browser cannot use a fixed folder. Please open the app in Google Chrome or Microsoft Edge.');
+  try{ folder = await window.showDirectoryPicker({id:'anand-billing', mode:'readwrite'}); }
+  catch(e){ if (e.name!=='AbortError') alert('The browser did not allow that folder. Make a new folder inside Documents and choose that one.'); return; }
+  try{ await idb('readwrite',o=>o.put(folder,'folder')); }catch(e){}
+  await useFolder(true);
+  if (folder) toast('Data folder connected: '+folder.name);
+}
+async function reconnectFolder(){
+  if (!folder) return chooseFolder();
+  if (await folder.requestPermission({mode:'readwrite'})==='granted') await useFolder();
+}
+async function initFolder(){
+  if (!canFolder()) return;
+  try{ folder = await idb('readonly',o=>o.get('folder')) || null; }catch(e){ folder=null; }
+  if (!folder) return;
+  if (await folder.queryPermission({mode:'readwrite'})==='granted') await useFolder();
+  else { folderState='ask'; render(); }
+}
+function folderBanner(){
+  if (!canFolder()) return '';
+  if (folderState==='ask') return `<div class="warn row"><span>⚠️ Click to let the app save in your data folder <b>${esc(folder.name)}</b> again. Choose "Allow on every visit" if asked.</span><span class="spacer"></span><button class="btn sm" onclick="App.reconnectFolder()">Allow</button></div>`;
+  if (folderState==='none') return `<div class="warn row"><span>📁 Choose one folder where all your data will be saved. You only do this once.</span><span class="spacer"></span><button class="btn sm" onclick="App.chooseFolder()">Choose folder</button></div>`;
+  return '';
+}
+
+/* ---------- PRINTING ---------- */
+function head(title){
+  const s=db.settings;
+  const mono = s.shop.replace(/^M\/S\.?\s*/i,'').split(/\s+/).map(w=>w[0]||'').join('').slice(0,3).toUpperCase();
+  return `<div class="lh">${s.logo?`<img src="${esc(s.logo)}" alt="">`:`<div class="mono">${esc(mono)}</div>`}<div class="mid"><div class="shop">${esc(s.shop)}</div><div>${nl2br(s.address)}</div>
+    <div>${[s.phone&&'Mobile: '+esc(s.phone), s.email&&'Email: '+esc(s.email), s.gstin&&'<b>GSTIN: '+esc(s.gstin)+'</b>'].filter(Boolean).join(' · ')}</div></div></div>
+    <div class="doctitle">${title}</div>`;
+}
+function partyBlock(sc, right, label='To'){
+  return `<div class="meta"><div><b>${label}:</b> ${esc(sc.name)}<br>${nl2br(sc.address||'')}${sc.phone?'<br>Ph: '+esc(sc.phone):''}${sc.gstin?'<br>GSTIN: '+esc(sc.gstin):''}</div><div>${right}</div></div>`;
+}
+function sign(){ return `<div class="foot"><div>Receiver's signature</div><div style="text-align:right">For <b>${esc(db.settings.shop)}</b><br><br><br>Authorised signatory</div></div>`; }
+let capture = null;
+function doPrint(html){ if (capture!==null){ capture = html; return; } $('#print').innerHTML = `<div class="inv">${html}</div>`; setTimeout(()=>window.print(), 60); }
+
+function printBill(id){
+  const b=findDoc(id); if(!b) return;
+  const t=typeOf(b), T=TYPES[t], s=db.settings, sc=party(t,partyId(b)), c=billCalc(b), price=T.price;
+  const gst=price&&b.lines.some(l=>num(l.gst)>0), disc=price&&b.lines.some(l=>num(l.disc)>0), hsn=b.lines.some(l=>l.hsn);
+  const title = t!=='inv' ? T.title : s.gstin ? (gst?'Tax Invoice':'Bill of Supply') : 'Invoice';
+  const src = b.fromId && findDoc(b.fromId);
+  const info = `<b>${T.name} no:</b> ${esc(b.no)}<br><b>Date:</b> ${fmtDate(b.date)}${src?`<br><b>Ref:</b> ${TYPES[typeOf(src)].name} ${esc(src.no)}`:''}${b.ref?`<br><b>${t==='pb'?"Publisher's bill":'Transport'}:</b> ${esc(b.ref)}`:''}${b.note?'<br>'+esc(b.note):''}`;
+  const rows=b.lines.map((l,i)=>`<tr><td>${i+1}</td><td>${esc(l.title)}</td><td>${esc(l.publisher)}</td><td>${esc(l.cls)}</td>${hsn?`<td>${esc(l.hsn)}</td>`:''}
+    <td class="n">${l.qty}</td>${price?`<td class="n">${money(l.rate)}</td>${disc?`<td class="n">${num(l.disc)}%</td>`:''}${gst?`<td class="n">${num(l.gst)}%</td>`:''}<td class="n">${money(lineCalc(l).total)}</td>`:''}</tr>`).join('');
+  const totals = price ? `<table class="tot"><tr><td>Total books</td><td class="n">${c.qty}</td></tr><tr><td>Value at rate</td><td class="n">${money(c.gross)}</td></tr>
+      ${c.disc?`<tr><td>Less discount</td><td class="n">− ${money(c.disc)}</td></tr>`:''}${c.tax?`<tr><td>GST</td><td class="n">${money(c.tax)}</td></tr>`:''}
+      ${Math.abs(c.round)>=0.005?`<tr><td>Round off</td><td class="n">${money(c.round)}</td></tr>`:''}
+      <tr class="big"><td>Total ₹</td><td class="n">${money(c.total)}</td></tr></table>
+    <div class="words"><b>Amount in words:</b> ${words(c.total)}</div>` : `<table class="tot"><tr class="big"><td>Total books</td><td class="n">${c.qty}</td></tr></table>`;
+  const extra = {
+    quote:'<div class="terms">Prices are valid for 30 days.</div>',
+    so:'<div class="terms">Please check the books and quantities and sign to confirm the order.</div>',
+    po:'<div class="terms">Please supply the above books. Mention this order number on your bill.</div>',
+    grn:'<div class="terms">Books received and counted.</div>',
+    pb:'',
+    dc:'<div class="terms">Books sent as listed above. Please count and sign. This is not a bill.</div>',
+    inv:`${s.bank||s.upi?`<div style="margin-top:8px"><b>Payment details:</b><br>${nl2br(s.bank)}${s.upi?'<br>UPI: '+esc(s.upi):''}</div>`:''}<div class="terms">${esc(s.terms)}</div>`
+  }[t];
+  doPrint(`${head(title)}
+    ${partyBlock(sc, info, T.side==='pub'?'Publisher':'To')}
+    <table style="width:100%"><tr><th>#</th><th>Book</th><th>Publisher</th><th>Class</th>${hsn?'<th>HSN</th>':''}<th class="n">Qty</th>${price?`<th class="n">Rate</th>${disc?'<th class="n">Disc</th>':''}${gst?'<th class="n">GST</th>':''}<th class="n">Amount</th>`:''}</tr>${rows}</table>
+    ${totals}${extra}${sign()}`);
+}
+function printPubStatement(pid){
+  const l=pubLedger(pid), bal=l.length?l[l.length-1].bal:0;
+  doPrint(`${head('Publisher Account Statement')}
+    ${partyBlock(publisher(pid), `<b>Date:</b> ${fmtDate(today())}`, 'Publisher')}
+    <table style="width:100%"><tr><th>Date</th><th>Details</th><th class="n">Purchased ₹</th><th class="n">Paid / Returned ₹</th><th class="n">Balance ₹</th></tr>
+    ${l.map(e=>`<tr><td>${fmtDate(e.date)}</td><td>${esc(e.text)}</td><td class="n">${e.dr?money(e.dr):''}</td><td class="n">${e.cr?money(e.cr):''}</td><td class="n">${money(e.bal)}</td></tr>`).join('') || '<tr><td colspan="5">No entries.</td></tr>'}</table>
+    <table class="tot"><tr class="big"><td>Balance ₹</td><td class="n">${money(bal)}</td></tr></table>${sign()}`);
+}
+function printReturn(id){
+  const r=db.returns.find(x=>x.id===id); if(!r) return;
+  doPrint(`${head('Credit Note (Books Returned)')}
+    ${partyBlock(school(r.schoolId), `<b>No:</b> ${esc(r.no)}<br><b>Date:</b> ${fmtDate(r.date)}<br><b>Against bill:</b> ${esc(r.billNo)}`)}
+    <table style="width:100%"><tr><th>#</th><th>Book</th><th>Publisher</th><th>Class</th><th class="n">Qty</th><th class="n">Value each</th><th class="n">Amount</th></tr>
+    ${r.lines.map((l,i)=>`<tr><td>${i+1}</td><td>${esc(l.title)}</td><td>${esc(l.publisher)}</td><td>${esc(l.cls)}</td><td class="n">${l.qty}</td><td class="n">${money(l.unit)}</td><td class="n">${money(l.qty*l.unit)}</td></tr>`).join('')}</table>
+    <table class="tot"><tr class="big"><td>Credit ₹</td><td class="n">${money(r.total)}</td></tr></table>
+    <div class="words"><b>Amount in words:</b> ${words(r.total)}</div>${r.note?`<div>${esc(r.note)}</div>`:''}${sign()}`);
+}
+function printReceipt(id){
+  const p=db.payments.find(x=>x.id===id); if(!p) return;
+  const bal=balance(p.schoolId);
+  doPrint(`${head('Payment Receipt')}
+    ${partyBlock(school(p.schoolId), `<b>Receipt no:</b> ${esc(p.no||'')}<br><b>Date:</b> ${fmtDate(p.date)}`)}
+    <p style="font-size:14px">Received with thanks <b>₹ ${money(p.amount)}</b> (${words(p.amount)}) by <b>${esc(p.mode)}</b>${p.ref?' – '+esc(p.ref):''}.</p>
+    ${p.note?`<p>${esc(p.note)}</p>`:''}<p>Balance pending as of today: <b>₹ ${money(bal)}</b></p>${sign()}`);
+}
+function printStatement(sid){
+  const sc=school(sid), l=ledger(sid), bal=l.length?l[l.length-1].bal:0;
+  doPrint(`${head('Account Statement')}
+    ${partyBlock(sc, `<b>Date:</b> ${fmtDate(today())}`)}
+    <table style="width:100%"><tr><th>Date</th><th>Details</th><th class="n">Billed ₹</th><th class="n">Received / Returned ₹</th><th class="n">Balance ₹</th></tr>
+    ${l.map(e=>`<tr><td>${fmtDate(e.date)}</td><td>${esc(e.text)}</td><td class="n">${e.dr?money(e.dr):''}</td><td class="n">${e.cr?money(e.cr):''}</td><td class="n">${money(e.bal)}</td></tr>`).join('') || '<tr><td colspan="5">No entries.</td></tr>'}</table>
+    <table class="tot"><tr class="big"><td>${bal>=0?'Amount due':'Advance with us'} ₹</td><td class="n">${money(Math.abs(bal))}</td></tr></table>
+    ${db.settings.bank||db.settings.upi?`<div style="margin-top:8px"><b>Payment details:</b> ${nl2br(db.settings.bank)}${db.settings.upi?' · UPI: '+esc(db.settings.upi):''}</div>`:''}${sign()}`);
+}
+
+/* ---------- views + public actions ---------- */
+const VIEWS = {export:vExport, dash:vDash, newbill:vBill, list:vBills, stock:vStock, publishers:vPubs, payments:vPay, returns:()=>vRet()+vPubRet(), schools:vSchools, books:vBooks, settings:vSettings};
+
+window.App = {
+  go,
+  search(k,v){ q[k]=v; if(k==='bills') $('#billrows').innerHTML=billRows(); else $('#bookrows').innerHTML=bookRows(); },
+  // documents
+  list(t){ listType=t; q.bills=''; go('list'); },
+  newBill(t='inv'){ if(!canLeaveDraft()) return; draft=freshDraft(t); go('newbill'); },
+  makeFrom,
+  d(k,v){ draft[k]=v; draft.dirty=true; },
+  l(i,k,v){ draft.lines[i][k]=v; draft.dirty=true; refreshTotals(); },
+  setParty(v){
+    draft.party=v; draft.dirty=true;
+    const src = draft.fromId && findDoc(draft.fromId);
+    if (draft.type==='po' && !draft.id && src) draft.lines = clone(linesForPublisher(src.lines,v));
+    const dc=discFor(draft.type,v); draft.lines.forEach(l=>l.disc=dc); render();
+  },
+  pickBook(i,v){
+    const b=db.books.find(x=>bookLabel(x)===v); if(!b) return;
+    Object.assign(draft.lines[i],{title:b.title,publisher:b.publisher||'',cls:b.cls||'',rate:b.mrp,gst:num(b.gst),hsn:b.hsn||''});
+    draft.dirty=true; renderLines(i,'qty');
+  },
+  discBelow(i){
+    const v = num(draft.lines[i].disc), below = draft.lines.slice(i+1).filter(l=>String(l.title).trim() && num(l.disc)!==v);
+    if (!below.length) return;
+    if (confirm('Apply '+v+'% discount to the '+below.length+' book'+(below.length>1?'s':'')+' below as well?\n\nYes = all books below get '+v+'%.\nNo = only this book.')){
+      draft.lines.forEach((l,k)=>{ if (k>i && String(l.title).trim()) l.disc=v; }); draft.dirty=true; renderLines();
+    }
+  },
+  addLine(){ draft.lines.push(blankLine(draft.type,draft.party)); renderLines(draft.lines.length-1,'title'); },
+  delLine(i){ draft.lines.splice(i,1); draft.dirty=true; if(!draft.lines.length) draft.lines.push(blankLine(draft.type,draft.party)); renderLines(); },
+  addClass(){
+    const c=$('#cls_pick').value, n=num($('#cls_qty').value)||1;
+    draft.lines = draft.lines.filter(l=>String(l.title).trim());
+    const dc = discFor(draft.type,draft.party);
+    sortedBooks().filter(b=>b.cls===c).forEach(b=>draft.lines.push({title:b.title,publisher:b.publisher||'',cls:b.cls,hsn:b.hsn||'',qty:n,rate:b.mrp,disc:dc,gst:num(b.gst)}));
+    if(!draft.lines.length) draft.lines.push(blankLine(draft.type,draft.party));
+    draft.dirty=true; renderLines();
+  },
+  quickParty(){
+    const pub = TYPES[draft.type].side==='pub';
+    const name=prompt(pub?'New publisher name:':'New school name:'); if(!name||!name.trim()) return;
+    const x={id:uid(),name:name.trim(),contact:'',phone:'',gstin:'',disc:0,opening:0,address:''};
+    (pub?db.publishers:db.schools).push(x); save(); App.setParty(x.id);
+  },
+  saveBill, cancelBill(){ if(confirm('Discard this document?')){ const t=draft.type; draft=null; App.list(t); } },
+  editBill(id){
+    if (db.pubret.some(r=>r.billId===id) && !confirm('Some books from this purchase bill were sent back. Editing the books may make that return wrong. Continue?')) return;
+    if (!canLeaveDraft()) return;
+    if (db.returns.some(r=>r.billId===id) && !confirm('Some books from this bill were already returned. Editing the books may make the return wrong. Continue?')) return;
+    const d=clone(findDoc(id)), t=typeOf(d);
+    draft={id:d.id, type:t, no:d.no, date:d.date, party:partyId(d), lines:d.lines, note:d.note||'', ref:d.ref||'', fromId:d.fromId||''};
+    go('newbill');
+  },
+  delBill(id){
+    if (db.pubret.some(r=>r.billId===id)) return alert('Books from this purchase bill were sent back. Delete that return first.');
+    if (db.returns.some(r=>r.billId===id)) return alert('This bill has returns. Delete those returns first.');
+    if (childrenOf(id).length) return alert('Another document was made from this one ('+childrenOf(id).map(c=>c.no).join(', ')+'). Delete that first.');
+    const b=findDoc(id);
+    if (confirm('Delete '+b.no+'? This cannot be undone.')){ db.bills=db.bills.filter(x=>x.id!==id); db.docs=db.docs.filter(x=>x.id!==id); save(); render(); }
+  },
+  printBill,
+  // publishers, stock, logo
+  savePub, editPub(id){ editPub=id; render(); window.scrollTo(0,0); }, cancelPub(){ editPub=null; render(); },
+  delPub(id){
+    if (db.docs.some(d=>d.partyId===id)||db.paid.some(p=>p.publisherId===id)) return alert('This publisher has documents or payments, so it cannot be deleted.');
+    if (confirm('Delete this publisher?')){ db.publishers=db.publishers.filter(p=>p.id!==id); save(); render(); }
+  },
+  printPubStatement,
+  pretSet(k,v){ pret[k]=v; if(k==='pubId') pret.billId=''; pret.qty={}; render(); },
+  pretDate(v){ pret.date=v; }, pretNote(v){ pret.note=v; },
+  pretQty(i,v){
+    pret.qty[i]=v; const b=db.docs.find(x=>x.id===pret.billId);
+    $('#pc'+i).textContent=money(num(v)*unitValue(b.lines[i])); $('#pctotal').textContent=money(pretTotal());
+  },
+  savePret, printPret,
+  delPret(id){ if(confirm('Delete this return entry?')){ db.pubret=db.pubret.filter(r=>r.id!==id); save(); render(); } },
+  expSet(k,v){ exp[k]=v; }, exportCsv,
+  saveOut, delOut(id){ if(confirm('Delete this payment entry?')){ db.paid=db.paid.filter(p=>p.id!==id); save(); render(); } },
+  setLogo(file){
+    if (!file){ db.settings.logo=''; save(); return render(); }
+    if (file.size>400000) return alert('Please use a smaller picture (under 400 KB).');
+    const r=new FileReader(); r.onload=()=>{ db.settings.logo=r.result; save(); render(); }; r.readAsDataURL(file);
+  },
+  // payments
+  payBal(){ const sid=$('#p_school').value; $('#paybal').innerHTML = sid ? 'Pending from this school: <b>₹ '+money(balance(sid))+'</b>' : ''; },
+  savePay, printReceipt,
+  delPay(id){ if(confirm('Delete this payment entry?')){ db.payments=db.payments.filter(p=>p.id!==id); save(); render(); } },
+  // returns
+  retSet(k,v){ ret[k]=v; if(k==='schoolId') ret.billId=''; ret.qty={}; render(); },
+  retDate(v){ ret.date=v; }, retNote(v){ ret.note=v; },
+  retQty(i,v){
+    ret.qty[i]=v; const b=db.bills.find(x=>x.id===ret.billId);
+    $('#rc'+i).textContent=money(num(v)*unitValue(b.lines[i])); $('#rctotal').textContent=money(retCredit());
+  },
+  saveRet, printReturn,
+  delRet(id){ if(confirm('Delete this return entry?')){ db.returns=db.returns.filter(r=>r.id!==id); save(); render(); } },
+  // schools
+  saveSchool, editSchool(id){ editSchool=id; render(); window.scrollTo(0,0); }, cancelSchool(){ editSchool=null; render(); },
+  delSchool(id){
+    if (db.docs.some(d=>d.partyId===id)||db.bills.some(b=>b.schoolId===id)||db.payments.some(p=>p.schoolId===id)||db.returns.some(r=>r.schoolId===id)) return alert('This school has bills or payments, so it cannot be deleted.');
+    if (confirm('Delete this school?')){ db.schools=db.schools.filter(s=>s.id!==id); save(); render(); }
+  },
+  printStatement,
+  // books
+  saveBook, bulkBooks, loadList, editBook(id){ editBook=id; render(); window.scrollTo(0,0); }, cancelBook(){ editBook=null; render(); },
+  delBook(id){ if(confirm('Delete this book from the list? (Old bills are not affected.)')){ db.books=db.books.filter(b=>b.id!==id); save(); render(); } },
+  // settings
+  saveSettings, backup:()=>backup(false), restore, chooseFolder, reconnectFolder,
+  pdf(kind,id){
+    const x = {doc:[printBill,()=>{const d=findDoc(id); return d.no+' - '+party(typeOf(d),partyId(d)).name;}],
+      receipt:[printReceipt,()=>{const p=db.payments.find(v=>v.id===id); return p.no+' - '+school(p.schoolId).name;}],
+      return:[printReturn,()=>{const r=db.returns.find(v=>v.id===id); return r.no+' - '+school(r.schoolId).name;}],
+      pret:[printPret,()=>{const r=db.pubret.find(v=>v.id===id); return r.no+' - '+publisher(r.publisherId).name;}],
+      school:[printStatement,()=>'Statement - '+school(id).name],
+      pub:[printPubStatement,()=>'Statement - '+publisher(id).name]}[kind];
+    savePdf(x[0], id, x[1]());
+  },
+  setAuto(v){ db.settings.autoBackup=!!v; save(); toast(v?'Automatic backup is on':'Automatic backup is off'); },
+  wipe(){
+    if (!confirm('Delete ALL schools, books, bills and payments from this computer?')) return;
+    if (prompt('Type DELETE to confirm')!=='DELETE') return;
+    localStorage.removeItem(KEY); db=blank(); draft=null; ret=null; go('dash');
+  }
+};
+
+window.addEventListener('beforeunload', e=>{ if (draft && draft.dirty) { e.preventDefault(); e.returnValue=''; } });
+render();
+initFolder().catch(()=>{}).then(()=>setTimeout(autoBackup, 800));
+})();
+</script>
+<style>
+#tourSpot{position:fixed;border:3px solid #ffd66b;border-radius:10px;box-shadow:0 0 0 9999px rgba(10,18,40,.6);z-index:20;pointer-events:none}
+#tourBlock{position:fixed;inset:0;z-index:19}
+#tourBox{position:fixed;z-index:21;width:min(340px,calc(100vw - 24px));background:#fff;color:#182033;border-radius:14px;padding:16px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+#tourBox h3{margin:0 0 6px}
+#tourBox p{margin:0 0 12px}
+@media print{#tourSpot,#tourBlock,#tourBox{display:none!important}}
+</style>
+<script>
+(function(){
+"use strict";
+const nav = fn => '.side button[onclick="'+fn+'"]';
+/* [screen to open, what to point at, title, explanation] */
+const STEPS = [
+  [()=>App.go('dash'), '#main h2', 'Namaste!', 'Yeh aapka billing software hai. Ek minute mein dikhate hain kya kahan hai. "Aage" dabao.'],
+  [()=>App.go('settings'), '#main .card .grid', '1. Dukaan ki details', 'Yeh har bill pe chhapta hai. Address, mobile, GST aur bank details ek baar check karo, phir neeche "Save settings".'],
+  [()=>App.go('books'), '#bulk', '2. Books daalo', 'Excel se Book name, Publisher, Class, Rate copy karke yahan paste karo, phir "Add these books". Ek-ek karke upar se bhi daal sakte ho.'],
+  [()=>App.go('schools'), '#main .card .grid', '3. Schools', 'School ka naam, discount % aur purana baaki paisa yahan daalo.'],
+  [()=>App.go('publishers'), '#main .card .grid', '4. Publishers', 'Jinse books mangate ho, unka naam aur discount.'],
+  [()=>App.list('quote'), nav("App.list('quote')"), '5. Saat documents', 'Kaam ka order upar se neeche: Quotation, Sales Order, Purchase Order, Goods Received, Purchase Bill, Challan, Invoice.'],
+  [()=>App.list('quote'), '#main .card > .row', 'Aage wala document', 'Yahan "+ New" se shuru karo. Save ke baad saamne "→" button se agla document banao, books dobara type nahi karni padti.'],
+  [()=>App.list('inv'), nav("App.list('inv')"), 'Invoice aur PDF', 'Har document ke saamne "Print" aur "PDF" button hai. PDF WhatsApp pe bhej sakte ho.'],
+  [()=>App.go('payments'), nav("App.go('payments')"), 'Paisa', 'School se mila ya publisher ko diya paisa yahan likho.'],
+  [()=>App.go('returns'), nav("App.go('returns')"), 'Returns', 'Books wapas aayi ya publisher ko bheji, toh yahan. Hisaab apne aap theek ho jata hai.'],
+  [()=>App.go('stock'), nav("App.go('stock')"), 'Stock aur Excel', 'Stock mein dikhega kitni books bachi. Neeche "Excel export" se accountant ke liye file.'],
+  [()=>App.go('settings'), nav("App.go('settings')"), 'Data sambhaalna', 'Data isi computer mein save hota hai. Settings mein "Choose folder" aur "Download backup" hai. Browser ka data clear mat karna.'],
+  [()=>App.go('dash'), '#main .quick', 'Bas, shuru karo!', 'Yahan se seedha naya Invoice ya Quotation banao. Tour dobara chahiye toh upar "App tour" dabao.']
+];
+let i = 0, spot, box, shade;
+const DONE = 'anandBilling.tourSeen';
+function place(){
+  const el = document.querySelector(STEPS[i][1]); if (!el || !box) return;
+  const r = el.getBoundingClientRect(), W = innerWidth, H = innerHeight, p = 4;
+  const top = Math.max(r.top-p, 4), bottom = Math.min(r.bottom+p, H-4);
+  Object.assign(spot.style, {left:(r.left-p)+'px', top:top+'px', width:(r.width+2*p)+'px', height:(bottom-top)+'px'});
+  const bw = box.offsetWidth, bh = box.offsetHeight;
+  let x = r.right+16, y = top;                                   // beside it
+  if (x+bw > W-8){ x = Math.min(Math.max(r.left, 12), W-bw-12); y = bottom+12; }   // else below
+  if (y+bh > H-8) y = (top-bh-12 > 8) ? top-bh-12 : Math.max(8, H-bh-12);   // no room below: go above
+  box.style.left = x+'px'; box.style.top = y+'px';
+}
+function show(){
+  const [open, sel, title, text] = STEPS[i];
+  open();
+  const el = document.querySelector(sel); if (el) el.scrollIntoView({block:el.offsetHeight > innerHeight*.6 ? 'start' : 'nearest', inline:'nearest'});
+  box.innerHTML = '<h3></h3><p></p><div class="row"><span class="muted">'+(i+1)+' / '+STEPS.length+'</span><span class="spacer"></span>'
+    + (i<STEPS.length-1 ? '<button class="btn sec sm" data-a="end">Band karo</button>' : '')
+    + (i ? '<button class="btn sec sm" data-a="back">Peeche</button>' : '')
+    + '<button class="btn sm" data-a="next">'+(i<STEPS.length-1?'Aage':'Ho gaya')+'</button></div>';
+  box.querySelector('h3').textContent = title; box.querySelector('p').textContent = text;
+  place();
+  box.querySelector('[data-a="next"]').focus({preventScroll:true});
+}
+function end(){
+  [spot,box,shade].forEach(e=>e && e.remove()); box = null;
+  try{ localStorage.setItem(DONE,'1'); }catch(e){}
+}
+function start(){
+  if (box) return;
+  shade = document.createElement('div'); shade.id='tourBlock';
+  spot = document.createElement('div'); spot.id='tourSpot';
+  box = document.createElement('div'); box.id='tourBox'; box.setAttribute('role','dialog'); box.setAttribute('aria-label','App tour');
+  box.onclick = e => {
+    const a = e.target.dataset.a; if (!a) return;
+    if (a==='end' || (a==='next' && i===STEPS.length-1)){ end(); App.go('dash'); return; }
+    i += a==='next' ? 1 : -1; show();
+  };
+  document.body.append(shade, spot, box); i = 0; show();
+}
+addEventListener('resize', place);
+addEventListener('scroll', place, true);
+addEventListener('keydown', e => { if (box && e.key==='Escape') end(); });
+window.Tour = {start};
+// first time on a new computer: start by itself
+if (!localStorage.getItem(DONE) && !localStorage.getItem('anandBilling.v1')) setTimeout(start, 400);
+})();
+</script>
+</body>
+</html>
